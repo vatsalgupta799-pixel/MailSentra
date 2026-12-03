@@ -14,6 +14,7 @@ from app.modules.parser.parser import EmailParser
 from app.modules.auth_protocols.analyzer import AuthProtocolsAnalyzer
 from app.modules.url_analysis.analyzer import UrlAnalyzer
 from app.modules.attachment_analysis.analyzer import AttachmentAnalyzer
+from app.modules.content_analysis.analyzer import ContentSocialEngineeringAnalyzer
 from app.modules.risk_engine.engine import RiskEngine
 from app.modules.contracts import TrustedSMTPMetadata
 
@@ -28,6 +29,7 @@ class ScanService:
         self.auth_analyzer = AuthProtocolsAnalyzer()
         self.url_analyzer = UrlAnalyzer()
         self.attachment_analyzer = AttachmentAnalyzer()
+        self.content_analyzer = ContentSocialEngineeringAnalyzer()
         self.risk_engine = RiskEngine()
 
     async def shutdown(self):
@@ -100,26 +102,9 @@ class ScanService:
         incident_telemetry["is_duplicate_message_id"] = is_duplicate
         incident_telemetry["duplicate_reference_scan_id"] = duplicate_ref_id
 
-        # 4. Execute Sender Identity Analysis (Module 3)
-        try:
-            identity_result = await self.identity_analyzer.analyze(parsed_email)
-            incident_telemetry["identity_analysis"] = identity_result.model_dump(mode="json")
-        except Exception as e_ident:
-            logger.error(f"Error during sender identity analysis: {str(e_ident)}", exc_info=True)
-            incident_telemetry["identity_analysis"] = {
-                "analysis_status": "FAILED",
-                "error": "Sender identity analysis encountered an internal error and could not complete.",
-                "envelope_header_match": None,
-                "display_name_spoofed": False,
-                "typosquatting_detected": False,
-                "punycode_homoglyph_detected": False,
-                "punycode_detected": False,
-                "homoglyph_detected": False,
-                "failed_rules": ["identity_analyzer"],
-                "findings": [],
-            }
-
-        # 5. Execute Authentication Protocols Analysis (Module 4 / Step 3.7.3C)
+        # 4. Execute Authentication Protocols Analysis (Module 4 / Step 3.7.3C)
+        # Executed before SenderIdentityAnalyzer so mailing-list alignment uses ONLY
+        # verified AuthProtocolsResult trust evidence, never raw EML headers.
         auth_result = None
         try:
             auth_result = await self.auth_analyzer.analyze(
@@ -139,6 +124,25 @@ class ScanService:
                 "dkim_status": "NONE",
                 "dmarc_status": "NOT_EVALUATED",
                 "failed_evaluators": ["auth_protocols_analyzer"],
+            }
+
+        # 5. Execute Sender Identity Analysis (Module 3)
+        try:
+            identity_result = await self.identity_analyzer.analyze(parsed_email, auth_result=auth_result)
+            incident_telemetry["identity_analysis"] = identity_result.model_dump(mode="json")
+        except Exception as e_ident:
+            logger.error(f"Error during sender identity analysis: {str(e_ident)}", exc_info=True)
+            incident_telemetry["identity_analysis"] = {
+                "analysis_status": "FAILED",
+                "error": "Sender identity analysis encountered an internal error and could not complete.",
+                "envelope_header_match": None,
+                "display_name_spoofed": False,
+                "typosquatting_detected": False,
+                "punycode_homoglyph_detected": False,
+                "punycode_detected": False,
+                "homoglyph_detected": False,
+                "failed_rules": ["identity_analyzer"],
+                "findings": [],
             }
 
         # 6. Execute URL Security Analysis (Module 5 / Step 4.2)
@@ -184,12 +188,22 @@ class ScanService:
                 "findings": [],
             }
 
+        # 7b. Execute Social-Engineering & Content Context Baseline (Module 7)
+        content_result = None
+        try:
+            content_result = self.content_analyzer.analyze_sync(parsed_email)
+            incident_telemetry["content_analysis"] = content_result
+        except Exception as e_cnt:
+            logger.error(f"Error during content analysis: {str(e_cnt)}", exc_info=True)
+            incident_telemetry["content_analysis"] = {"analysis_status": "FAILED", "is_suspicious": False, "findings": []}
+
         # 8. Risk Aggregation & Threat Classification (Risk Engine)
         risk_score, risk_tier, verdict_summary, risk_assessment = self.risk_engine.evaluate(
             identity_result=identity_result if 'identity_result' in locals() and hasattr(identity_result, 'findings') else None,
             auth_result=auth_result,
             url_result=url_result,
             attachment_result=attachment_result,
+            content_result=content_result,
         )
         if is_duplicate:
             verdict_summary += f" [DUPLICATE: Matches prior scan incident #{duplicate_ref_id}]"

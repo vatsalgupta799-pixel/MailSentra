@@ -32,6 +32,8 @@ BRAND_AUTHORITY_INDICATORS = {
     "online", "prime", "id", "store", "bank", "banking", "card", "cards", "credit",
     "financial", "inc", "corp", "corporation", "llc", "ltd", "group", "co",
     "official", "portal", "pay", "payment", "payments", "customer", "dept",
+    "parcel", "delivery", "shipping", "tracking", "freight", "courier", "logistics", "customs",
+    "workspace",
 }
 
 NON_IMPERSONATION_PREFIX = re.compile(

@@ -18,6 +18,7 @@ class UserCreate(UserBase):
 
 class UserResponse(UserBase):
     id: int
+    email: str
     is_active: bool
     created_at: datetime
 

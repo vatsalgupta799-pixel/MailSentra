@@ -5,6 +5,10 @@ from typing import List
 from app.modules.contracts import ImpersonationFinding, ParsedEmail
 from app.modules.identity.config import IdentityAnalysisConfig
 from app.modules.identity.domain_utils import is_subdomain_of, normalize_domain
+from app.modules.identity.mailing_list_utils import (
+    domain_matches_mailing_list,
+    extract_mailing_list_context,
+)
 
 
 def validate_mailbox_syntax(addr: str) -> bool:
@@ -204,14 +208,26 @@ def check_header_integrity(
                     break
 
             if not in_same_org and not (is_subdomain_of(s_domain, from_domain) or is_subdomain_of(from_domain, s_domain)):
-                findings.append(
-                    ImpersonationFinding(
-                        indicator="SENDER_FROM_MISMATCH",
-                        target_name=s_addr[: config.max_input_length],
-                        similarity_score=0.0,
-                        description=f"Sender header domain '{s_domain[:100]}' does not match From header domain '{from_domain[:100]}'. Note: Observed discrepancy may represent legitimate administrative delegation, automated calendar invites, or mailing list distribution.",
-                        is_vip=False,
+                is_mailing_list, list_domains = extract_mailing_list_context(parsed_email)
+                if is_mailing_list and domain_matches_mailing_list(s_domain, list_domains):
+                    findings.append(
+                        ImpersonationFinding(
+                            indicator="MAILING_LIST_SENDER_REWRITE",
+                            target_name=s_addr[: config.max_input_length],
+                            similarity_score=0.0,
+                            description=f"Sender header domain '{s_domain[:100]}' reflects mailing-list distribution agent (List headers present).",
+                            is_vip=False,
+                        )
                     )
-                )
+                else:
+                    findings.append(
+                        ImpersonationFinding(
+                            indicator="SENDER_FROM_MISMATCH",
+                            target_name=s_addr[: config.max_input_length],
+                            similarity_score=0.0,
+                            description=f"Sender header domain '{s_domain[:100]}' does not match From header domain '{from_domain[:100]}'. Note: Observed discrepancy may represent legitimate administrative delegation, automated calendar invites, or mailing list distribution.",
+                            is_vip=False,
+                        )
+                    )
 
     return findings

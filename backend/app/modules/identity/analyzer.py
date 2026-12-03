@@ -8,12 +8,13 @@ Implements rule-level failure isolation and deterministic findings synthesis.
 from typing import List, Optional
 from app.core.logging import logger
 from app.modules.base import BaseDetectionModule
-from app.modules.contracts import IdentityAnalysisResult, ImpersonationFinding, ParsedEmail
+from app.modules.contracts import AuthProtocolsResult, IdentityAnalysisResult, ImpersonationFinding, ParsedEmail
 from app.modules.identity.config import IdentityAnalysisConfig
 from app.modules.identity.rules.address_alignment import check_address_alignment
 from app.modules.identity.rules.display_name import check_display_name
 from app.modules.identity.rules.header_integrity import check_header_integrity
 from app.modules.identity.rules.lookalike_domain import check_lookalike_domains
+from app.modules.identity.rules.organizational_alignment import check_organizational_alignment
 
 
 class SenderIdentityAnalyzer(BaseDetectionModule):
@@ -34,14 +35,16 @@ class SenderIdentityAnalyzer(BaseDetectionModule):
         self,
         parsed_email: ParsedEmail,
         config: Optional[IdentityAnalysisConfig] = None,
+        auth_result: Optional[AuthProtocolsResult] = None,
     ) -> IdentityAnalysisResult:
         """Asynchronous analysis interface implementing BaseDetectionModule."""
-        return self.analyze_sync(parsed_email, config=config)
+        return self.analyze_sync(parsed_email, config=config, auth_result=auth_result)
 
     def analyze_sync(
         self,
         parsed_email: ParsedEmail,
         config: Optional[IdentityAnalysisConfig] = None,
+        auth_result: Optional[AuthProtocolsResult] = None,
     ) -> IdentityAnalysisResult:
         """Executes the deterministic sender identity verification rules offline with failure isolation."""
         cfg = config or self.default_config
@@ -59,7 +62,9 @@ class SenderIdentityAnalyzer(BaseDetectionModule):
         # 2. Address Alignment Checks (From vs Reply-To, From vs Return-Path)
         envelope_match: Optional[bool] = None
         try:
-            envelope_match, alignment_findings = check_address_alignment(parsed_email, cfg)
+            envelope_match, alignment_findings = check_address_alignment(
+                parsed_email, cfg, auth_result=auth_result
+            )
             raw_findings.extend(alignment_findings)
         except Exception as e_align:
             logger.error(f"Rule 'address_alignment' failed: {str(e_align)}", exc_info=True)
@@ -90,8 +95,16 @@ class SenderIdentityAnalyzer(BaseDetectionModule):
             logger.error(f"Rule 'lookalike_domain' failed: {str(e_look)}", exc_info=True)
             failed_rules.append("lookalike_domain")
 
+        # 5. Organizational Identity Mismatch Checks
+        try:
+            org_findings = check_organizational_alignment(parsed_email, cfg)
+            raw_findings.extend(org_findings)
+        except Exception as e_org:
+            logger.error(f"Rule 'organizational_alignment' failed: {str(e_org)}", exc_info=True)
+            failed_rules.append("organizational_alignment")
+
         # Determine composite execution status
-        total_rules = 4
+        total_rules = 5
         if len(failed_rules) == 0:
             analysis_status = "COMPLETED"
         elif len(failed_rules) == total_rules:

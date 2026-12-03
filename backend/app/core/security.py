@@ -53,12 +53,25 @@ def create_access_token(
 
 
 def decode_access_token(token: str) -> Dict[str, Any]:
-    """Decodes and validates a JWT access token."""
+    """Decodes and validates a JWT access token against configured cryptographic parameters.
+
+    Enforces cryptographic signature verification, exact issuer and audience claims,
+    and token expiration.
+    """
     payload = jwt.decode(
         token,
         settings.SECRET_KEY,
         algorithms=[settings.ALGORITHM],
         issuer=JWT_ISSUER,
         audience=JWT_AUDIENCE,
+        options={
+            "verify_signature": True,
+            "verify_aud": True,
+            "verify_iat": True,
+            "verify_exp": True,
+            "verify_iss": True,
+            "verify_sub": True,
+            "require_sub": True,
+        },
     )
     return payload

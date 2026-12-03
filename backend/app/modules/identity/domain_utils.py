@@ -70,7 +70,10 @@ def get_registered_domain_offline(domain_str: str) -> str:
         return ""
     try:
         extracted = _OFFLINE_EXTRACTOR(norm)
-        top = getattr(extracted, "top_domain_under_public_suffix", None) or getattr(extracted, "registered_domain", None)
+        if hasattr(extracted, "top_domain_under_public_suffix"):
+            top = extracted.top_domain_under_public_suffix
+        else:
+            top = getattr(extracted, "registered_domain", None)
         return top.lower() if top else norm
     except Exception:
         return norm

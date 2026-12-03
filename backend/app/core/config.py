@@ -1,9 +1,14 @@
 """Application configuration management using Pydantic Settings."""
 
 import re
+from pathlib import Path
 from typing import Any, List, Optional, Union
 from pydantic import AnyHttpUrl, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+_BACKEND_ROOT_DIR = Path(__file__).resolve().parents[2]
+_DEFAULT_SQLITE_DB_PATH = (_BACKEND_ROOT_DIR / "mailsentra.db").as_posix()
+_DEFAULT_DATABASE_URL = f"sqlite+aiosqlite:///{_DEFAULT_SQLITE_DB_PATH}"
 
 AUTHSERV_ID_PATTERN = re.compile(
     r"^(?=.{1,255}$)[a-zA-Z0-9_-]+(?:\.[a-zA-Z0-9_-]+)*$"
@@ -21,8 +26,13 @@ class Settings(BaseSettings):
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
 
-    # Database
-    DATABASE_URL: str = "sqlite+aiosqlite:///./mailsentra.db"
+    # Database (resolved relative to backend/ directory, independent of os.getcwd())
+    DATABASE_URL: str = _DEFAULT_DATABASE_URL
+    DB_POOL_SIZE: int = 10
+    DB_MAX_OVERFLOW: int = 20
+    DB_POOL_TIMEOUT: int = 30
+    DB_POOL_RECYCLE: int = 1800
+    DB_POOL_PRE_PING: bool = True
 
     # CORS
     ALLOWED_ORIGINS: Union[str, List[str]] = "http://localhost:5173,http://127.0.0.1:5173"
@@ -56,6 +66,18 @@ class Settings(BaseSettings):
     # Module 4: Authentication Protocols Operational Settings (Step 3.7.4)
     LOCAL_AUTHSERV_ID: Optional[str] = None
     DMARC_POLICY_ENFORCEMENT_ENABLED: bool = True
+    TRUSTED_MTA_CONNECTORS: str = ""
+
+    @property
+    def trusted_mta_connectors_set(self) -> set[str]:
+        return {c.strip() for c in self.TRUSTED_MTA_CONNECTORS.split(",") if c.strip()}
+
+    # Production Security, Proxy & Threat Intelligence Settings
+    LOG_LEVEL: str = "INFO"
+    TRUSTED_PROXY_IPS: str = "127.0.0.1"
+    ENABLE_HSTS: bool = False
+    THREAT_INTEL_ENABLED: bool = False
+    THREAT_INTEL_SYNC_INTERVAL_SECONDS: int = 3600
 
     @field_validator("LOCAL_AUTHSERV_ID", mode="before")
     @classmethod

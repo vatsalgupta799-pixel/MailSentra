@@ -20,6 +20,7 @@ COPY --from=builder /install/pkg /usr/local
 
 # Copy application source
 COPY --chown=mailsentra:mailsentra . .
+RUN chmod +x /app/docker-entrypoint.sh
 
 # Switch to non-root user
 USER mailsentra
@@ -30,7 +31,7 @@ ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     ENVIRONMENT=production
 
-HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
     CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health')" || exit 1
 
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "4"]
+CMD ["/app/docker-entrypoint.sh"]

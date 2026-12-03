@@ -1,60 +1,100 @@
 import React, { useEffect, useState } from 'react';
-import api from '../services/api';
-import { HealthStatus } from '../types';
-import { CheckCircle2, AlertTriangle, Radio } from 'lucide-react';
+import { motion } from 'motion/react';
+import { Menu, LogIn, LogOut } from 'lucide-react';
+import { isAuthenticated, logout, subscribeToAuthChange } from '../services/auth';
+import { LoginModal } from './LoginModal';
+import { SOC_EASE, buttonTapProps } from './motion/SocMotion';
 
-export const Header: React.FC = () => {
-  const [health, setHealth] = useState<HealthStatus | null>(null);
+interface HeaderProps {
+  currentTab: string;
+  onOpenMobileMenu?: () => void;
+  force2DFallback?: boolean;
+  onToggle2DFallback?: (val: boolean) => void;
+}
+
+const TAB_TITLES: Record<string, { title: string; subtitle: string }> = {
+  dashboard: { title: 'Overview', subtitle: 'SOC Command Center' },
+  scans: { title: 'Email Scanner', subtitle: 'Ingestion & Forensics' },
+  history: { title: 'Scan History', subtitle: 'Historical Investigations' },
+  'threat-intel': { title: 'Threat Intelligence', subtitle: 'IOC Analysis & Correlation' },
+  alerts: { title: 'Alerts & Incidents', subtitle: 'Incident Triage' },
+  audit: { title: 'Audit Logs', subtitle: 'Append-Only Activity Trail' },
+};
+
+export const Header: React.FC<HeaderProps> = ({
+  currentTab,
+  onOpenMobileMenu,
+}) => {
+  const [authActive, setAuthActive] = useState(isAuthenticated());
+  const [isLoginOpen, setIsLoginOpen] = useState(false);
 
   useEffect(() => {
-    const fetchHealth = async () => {
-      try {
-        const res = await api.get<HealthStatus>('/health');
-        setHealth(res.data);
-      } catch {
-        setHealth({
-          status: 'OFFLINE',
-          service: 'MailSentra Backend',
-          version: '1.0.0-phase1',
-          environment: 'development',
-          database_connected: false,
-        });
-      }
+    const unsub = subscribeToAuthChange((active) => {
+      setAuthActive(active);
+    });
+    return () => {
+      unsub();
     };
-    fetchHealth();
-    const interval = setInterval(fetchHealth, 30000);
-    return () => clearInterval(interval);
   }, []);
 
-  return (
-    <header className="h-16 bg-gray-900 border-b border-gray-800 flex items-center justify-between px-6">
-      <div className="flex items-center space-x-3">
-        <span className="text-sm font-semibold text-gray-300">Security Operations Console</span>
-        <span className="text-gray-600">/</span>
-        <span className="text-xs font-mono text-gray-500">Threat Defense Layer</span>
-      </div>
+  const meta = TAB_TITLES[currentTab] || { title: 'SOC Console', subtitle: 'Threat Defense' };
 
-      <div className="flex items-center space-x-4">
-        <div className="flex items-center space-x-2 px-3 py-1 bg-gray-950 rounded-full border border-gray-800 text-xs">
-          <Radio className="w-3.5 h-3.5 text-blue-400 animate-pulse" />
-          <span className="text-gray-400">Backend:</span>
-          {health?.database_connected ? (
-            <span className="text-emerald-400 font-medium flex items-center space-x-1">
-              <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>ONLINE (DB Connected)</span>
-            </span>
+  return (
+    <>
+      <motion.header
+        initial={{ opacity: 0, y: -4 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.2, ease: SOC_EASE }}
+        className="h-14 bg-[#090e1a]/95 border-b border-slate-800/90 flex items-center justify-between px-4 sm:px-6 flex-shrink-0"
+      >
+        <div className="flex items-center space-x-3 min-w-0">
+          {onOpenMobileMenu && (
+            <motion.button
+              type="button"
+              onClick={onOpenMobileMenu}
+              {...buttonTapProps}
+              aria-label="Open navigation menu"
+              className="md:hidden p-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 hover:text-white"
+            >
+              <Menu className="w-4 h-4" />
+            </motion.button>
+          )}
+          <div className="flex items-center space-x-2 truncate">
+            <span className="text-sm font-semibold text-slate-100 tracking-tight">{meta.title}</span>
+            <span className="text-slate-600 hidden sm:inline">/</span>
+            <span className="text-xs font-mono text-slate-400 hidden sm:inline">{meta.subtitle}</span>
+          </div>
+        </div>
+
+        {/* Session Controls */}
+        <div className="flex items-center space-x-2 sm:space-x-3">
+          {/* Auth Action */}
+          {authActive ? (
+            <motion.button
+              type="button"
+              onClick={() => logout()}
+              {...buttonTapProps}
+              aria-label="Sign out"
+              className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-md bg-slate-900 hover:bg-rose-950/50 border border-slate-800 hover:border-rose-500/40 text-slate-300 hover:text-rose-300 text-[11px] font-medium transition-colors"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Sign Out</span>
+            </motion.button>
           ) : (
-            <span className="text-amber-400 font-medium flex items-center space-x-1">
-              <AlertTriangle className="w-3.5 h-3.5" />
-              <span>STANDBY</span>
-            </span>
+            <motion.button
+              type="button"
+              onClick={() => setIsLoginOpen(true)}
+              {...buttonTapProps}
+              className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-md bg-sky-600 hover:bg-sky-500 text-white text-[11px] font-medium transition-colors"
+            >
+              <LogIn className="w-3.5 h-3.5" />
+              <span>Sign In</span>
+            </motion.button>
           )}
         </div>
+      </motion.header>
 
-        <div className="text-xs text-gray-400 border-l border-gray-800 pl-4">
-          Environment: <span className="font-mono text-gray-300">Development</span>
-        </div>
-      </div>
-    </header>
+      <LoginModal isOpen={isLoginOpen} onClose={() => setIsLoginOpen(false)} />
+    </>
   );
 };

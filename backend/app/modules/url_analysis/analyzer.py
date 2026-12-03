@@ -18,6 +18,7 @@ from app.modules.url_analysis.config import UrlAnalysisConfig
 from app.modules.url_analysis.consequences import consequence_evaluator
 from app.modules.url_analysis.hostname_analyzer import HostnameAnalyzer
 from app.modules.url_analysis.normalizer import UrlNormalizer
+from app.modules.url_analysis.reputation import OfflineReputationProvider
 from app.modules.url_analysis.risk_scorer import RiskScorer
 from app.modules.url_analysis.url_detectors import SuspicionEngine
 
@@ -25,12 +26,17 @@ from app.modules.url_analysis.url_detectors import SuspicionEngine
 class UrlAnalyzer(BaseDetectionModule):
     """Static URL Security Analyzer implementing BaseDetectionModule."""
 
-    def __init__(self, config: Optional[UrlAnalysisConfig] = None):
+    def __init__(
+        self,
+        config: Optional[UrlAnalysisConfig] = None,
+        reputation_provider: Optional[OfflineReputationProvider] = None,
+    ):
         self.config = config or UrlAnalysisConfig()
         self._normalizer = UrlNormalizer()
         self._host_analyzer = HostnameAnalyzer()
         self._suspicion_engine = SuspicionEngine()
         self._risk_scorer = RiskScorer()
+        self._reputation = reputation_provider or OfflineReputationProvider()
 
     @property
     def module_name(self) -> str:
@@ -97,8 +103,15 @@ class UrlAnalyzer(BaseDetectionModule):
         # 3. Static Suspicion Rules
         signals = self._suspicion_engine.evaluate(parsed, host_analysis, config=cfg)
 
-        # 4. Risk Scoring & Evidence Synthesis
+        # 4. Risk Scoring & Evidence Synthesis (Static Heuristics)
         severity, reason = self._risk_scorer.score(signals)
+
+        # 4b. Optional Offline Reputation Lookup (strictly separated from static heuristics)
+        rep_domain = host_analysis.registered_domain or parsed.host_stripped
+        rep_verdict = self._reputation.lookup_domain(rep_domain)
+        if rep_verdict.status == "KNOWN_MALICIOUS":
+            severity = UrlRiskSeverity.MALICIOUS
+            reason = f"[REPUTATION_KNOWN_MALICIOUS] {rep_verdict.detail}" + (f"; {reason}" if reason else "")
 
         # Determine boolean contract attributes
         is_suspicious_tld = any(

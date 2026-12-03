@@ -1,14 +1,19 @@
 """Email scan and parsing management endpoints."""
 
+import base64
+from datetime import datetime, timedelta, timezone
+import time
 from typing import List, Optional
 from fastapi import APIRouter, Depends, File, HTTPException, Path, Query, Request, UploadFile, status
-from sqlalchemy import select
+from sqlalchemy import delete, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.api.deps import get_current_user_optional, get_db, get_ingestion_actor, get_scan_reader
 from app.core.config import settings
+from app.models.relay_nonce import RelayNonce
 from app.models.scan import ScanIncident
 from app.models.user import User, UserRole
-from app.modules.contracts import IngestionSource
+from app.modules.contracts import IngestionSource, TrustedSMTPMetadata
 from app.modules.ingestion.exceptions import (
     EmailSizeExceededError,
     InvalidMimeTypeError,
@@ -18,6 +23,7 @@ from app.schemas.scan import (
     DashboardStatsResponse,
     EmailParseResponse,
     RawEmailParseRequest,
+    SMTPRelayIngestRequest,
     ScanDetailResponse,
     ScanResponse,
 )
@@ -25,6 +31,105 @@ from app.schemas.user import IngestionActor
 from app.services.scan_service import scan_service
 
 router = APIRouter()
+
+_RELAY_NONCE_WINDOW_SECONDS = 300
+
+
+@router.post(
+    "/smtp-relay",
+    response_model=EmailParseResponse,
+    status_code=status.HTTP_201_CREATED,
+    summary="Authenticated Receiving-MTA Ingestion",
+)
+async def ingest_from_smtp_relay(
+    payload: SMTPRelayIngestRequest,
+    request: Request,
+    db: AsyncSession = Depends(get_db),
+    actor: IngestionActor = Depends(get_ingestion_actor),
+):
+    """Ingests email from a server-authorized receiving MTA with atomic DB replay protection."""
+    if not settings.LOCAL_AUTHSERV_ID:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="LOCAL_AUTHSERV_ID is not configured; trusted SMTP relay ingestion is disabled.",
+        )
+
+    # Server-controlled connector trust: never accept client is_trusted_mta alone
+    authorized_connectors = settings.trusted_mta_connectors_set
+    connector_id = (payload.authenticated_connector_id or "").strip()
+    if not authorized_connectors or connector_id not in authorized_connectors:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Connector is not in server-configured TRUSTED_MTA_CONNECTORS allowlist.",
+        )
+
+    now_dt = datetime.now(timezone.utc)
+    now_ts = int(now_dt.timestamp())
+    if abs(now_ts - payload.relay_timestamp) > _RELAY_NONCE_WINDOW_SECONDS:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Stale or future-dated SMTP relay timestamp.",
+        )
+
+    # Atomic, persistent cross-worker nonce consumption
+    await db.execute(delete(RelayNonce).where(RelayNonce.expires_at < now_dt))
+    nonce_row = RelayNonce(
+        connector_id=connector_id,
+        nonce=payload.relay_nonce,
+        expires_at=now_dt + timedelta(seconds=_RELAY_NONCE_WINDOW_SECONDS),
+    )
+    db.add(nonce_row)
+    try:
+        await db.flush()
+    except IntegrityError:
+        await db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Duplicate SMTP relay nonce rejected (replay protection).",
+        )
+
+    try:
+        raw_bytes = base64.b64decode(payload.raw_email_base64, validate=True)
+    except Exception:
+        await db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="Invalid base64 encoding in raw_email_base64.",
+        )
+
+    # Derive is_trusted_mta strictly from server-side connector authorization
+    trusted_meta = TrustedSMTPMetadata(
+        connecting_ip=payload.connecting_ip,
+        helo_domain=payload.helo_domain,
+        mail_from_envelope=payload.mail_from_envelope,
+        is_trusted_mta=True,
+        authenticated_connector_id=connector_id,
+        mta_sanitization_guaranteed=payload.mta_sanitization_guaranteed,
+    )
+
+    try:
+        incident, parsed_email = await scan_service.ingest_and_parse(
+            raw_bytes=raw_bytes,
+            filename=payload.filename,
+            source=IngestionSource.SMTP_RELAY,
+            source_ip=request.client.host if request.client else payload.connecting_ip,
+            db=db,
+            actor=actor,
+            trusted_smtp_metadata=trusted_meta,
+        )
+        return EmailParseResponse(
+            scan_id=incident.id,
+            scan_uuid=incident.scan_uuid,
+            status=incident.status,
+            parsed_email=parsed_email,
+            created_at=incident.created_at,
+        )
+    except EmailSizeExceededError as e:
+        await db.rollback()
+        raise HTTPException(status_code=status.HTTP_413_CONTENT_TOO_LARGE, detail=str(e))
+    except (InvalidMimeTypeError, MalformedPayloadError) as e:
+        await db.rollback()
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(e))
 
 
 @router.post(
@@ -213,7 +318,9 @@ async def get_dashboard_stats(
     clean = tier_counts.get(RiskTier.CLEAN, 0)
     suspicious = tier_counts.get(RiskTier.SUSPICIOUS, 0)
     malicious = tier_counts.get(RiskTier.MALICIOUS, 0)
-    total = clean + suspicious + malicious
+    pending = tier_counts.get(RiskTier.PENDING, 0)
+    classified = clean + suspicious + malicious
+    total = classified + pending
 
     # 2. High risk count (scans with risk_score >= 70.0)
     high_risk_stmt = select(func.count(ScanIncident.id)).where(ScanIncident.risk_score >= 70.0, *tenant_filter)
@@ -225,11 +332,14 @@ async def get_dashboard_stats(
     alert_res = await db.execute(alert_stmt)
     active_alerts = alert_res.scalar_one_or_none() or 0
 
-    # 4. Threat detection rate = (suspicious + malicious) / total * 100
-    detection_rate = round(((suspicious + malicious) / total * 100.0), 1) if total > 0 else 0.0
+    # 4. Threat detection rate = (suspicious + malicious) / classified * 100
+    # Unclassified/PENDING records are never treated as CLEAN.
+    detection_rate = round(((suspicious + malicious) / classified * 100.0), 1) if classified > 0 else 0.0
 
     return DashboardStatsResponse(
         total_scanned=total,
+        classified_count=classified,
+        pending_count=pending,
         clean_count=clean,
         suspicious_count=suspicious,
         malicious_count=malicious,

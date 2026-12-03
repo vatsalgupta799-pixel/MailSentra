@@ -126,6 +126,31 @@ The platform is evaluated as **READY FOR CONTROLLED DEMONSTRATION**.
 - **Mendeley CompPhish / URL-Phish:** Rejected due to substantial source lineage overlap with PhishTank feeds, violating dataset independence.
 - **Tranco / Majestic Popularity Lists:** Not email corpora; retained strictly for benign domain popularity controls.
 
+### 5.3 Empirical Student Email-Security Awareness Survey (`N = 83`)
+- **Purpose & Motivation:** The survey was conducted to empirically evaluate student phishing awareness, real-world link-clicking exposure, response habits, and user trust in explainable email-security warnings—informing MailSentra's UX and product-improvement roadmap.
+- **Methodology & Collection:** A structured 15-question Google Forms survey (*"MailSentra – Student Survey on Email Security and Phishing Awareness"*) was administered to university students between `01/12/2026 19:01:17` and `02/12/2026 08:18:44`. All **83 actual responses** are preserved in `data/survey/student_survey_responses.json` and `data/survey/student_survey_responses.csv` and analyzed dynamically by `backend/app/modules/survey_analytics.py`.
+- **Research Boundary (Not Threat Intelligence):** Survey findings represent self-reported user perceptions and awareness research evidence—**not** verified phishing ground truth or operational threat intelligence. This component is intentionally hidden from the operational SOC web UI and is completely isolated from `RiskEngine` scoring, thresholds, and `CLEAN` / `SUSPICIOUS` / `MALICIOUS` verdicts.
+- **Respondent Demographics & Habits (`N = 83`):**
+  - **Academic Year:** 3rd Year: `58 (69.9%)`, 2nd Year: `11 (13.3%)`, 4th Year: `7 (8.4%)`, 1st Year: `7 (8.4%)`.
+  - **Primary Email Service:** Gmail: `49 (59.0%)`, Outlook: `24 (28.9%)`, University email: `7 (8.4%)`, Other: `2 (2.4%)`, Yahoo Mail: `1 (1.2%)`.
+  - **Email Frequency:** Several times a day: `31 (37.3%)`, A few times a week: `24 (28.9%)`, Rarely: `15 (18.1%)`, Once a day: `13 (15.7%)`.
+- **Phishing Exposure, Behaviour & Overconfidence Gap:**
+  - **Awareness:** `52 (62.7%)` heard of phishing and understand it; `18 (21.7%)` know very little; `13 (15.7%)` have not heard of it.
+  - **Exposure:** `36 (43.4%)` have received a suspicious/phishing email; `23 (27.7%)` are not sure; `24 (28.9%)` said No.
+  - **Link-Clicking Risk:** `21 (25.3%)` confirmed clicking a suspicious email link, and `17 (20.5%)` were unsure (`45.8%` combined clicked or uncertain).
+  - **Overconfidence Gap:** Among the `22` students who rated themselves *"Very confident"* in identifying phishing, **`9 / 22 (40.9%)`** reported having clicked a suspicious email link—demonstrating that self-perceived confidence does not prevent unsafe clicks.
+  - **Triage Behaviour:** `41 (49.4%)` would report it, `27 (32.5%)` ignore it, `10 (12.0%)` delete it immediately, `3 (3.6%)` ask for help, and `2 (2.4%)` would open its links to check.
+- **Product-Improvement & UX Priorities Identified:**
+  - **Perceived Vulnerability:** `45 (54.2%)` Yes + `29 (34.9%)` Maybe (`89.2%` combined) believe students are vulnerable to email-based cyberattacks.
+  - **System Usefulness:** `71 (85.5%)` rate an automated detection system as useful (`37 [44.6%]` Very useful, `34 [41.0%]` Somewhat useful).
+  - **Explainability & UX Guidance:** `45 (54.2%)` Yes + `37 (44.6%)` Maybe (`98.8%` combined) would trust or consider trusting a system that explains *why* an email is marked suspicious (only `1 [1.2%]` said No). Combined with the `40.9%` overconfidence gap and `25.3%` link-click rate, this directly guides UX priorities toward plain-language risk explanations, pre-click link-consequence summaries, and post-click remediation guidance (`LinkGuidanceCard`).
+  - **Top Requested Features:** Phishing email detection (`51 [61.4%]`), Suspicious link detection (`49 [59.0%]`), Malicious attachment detection (`41 [49.4%]`), Sender identity verification (`40 [48.2%]`), Warning messages for risky emails (`39 [47.0%]`), and Risk level Low/Medium/High (`27 [32.5%]`).
+- **Internal Developer & Researcher Access:**
+  - **Programmatic:** Import `compute_survey_summary` from `backend/app/modules/survey_analytics.py`.
+  - **Internal Read-Only API:** `GET /api/v1/survey/summary` returns the computed JSON summary without affecting operational scan or alert endpoints.
+  - **Validation Suite:** `backend/tests/test_survey_analytics.py` verifies dataset integrity (`83` records) and exact statistical calculations.
+- **Survey Limitations:** Convenience sample skewed toward 3rd-year students (`69.9%`); self-reported recall may under-report or over-report past link clicks.
+
 ---
 
 ## 6. Comprehensive Test Results

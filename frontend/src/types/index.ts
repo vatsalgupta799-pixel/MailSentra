@@ -28,6 +28,8 @@ export interface ScanIncident {
 
 export interface DashboardStats {
   total_scanned: number;
+  classified_count?: number;
+  pending_count?: number;
   clean_count: number;
   suspicious_count: number;
   malicious_count: number;
@@ -154,4 +156,53 @@ export interface EmailParseResponse {
   status: ScanStatus;
   parsed_email: ParsedEmail;
   created_at: string;
+}
+
+export interface SurveyDistributionItem {
+  label: string;
+  count: number;
+  percentage: number;
+}
+
+export interface SurveySummary {
+  total_responses: number;
+  collection_window: {
+    start: string | null;
+    end: string | null;
+  };
+  research_disclaimer: string;
+  highlights: {
+    clicked_suspicious_link_yes_count: number;
+    clicked_suspicious_link_yes_pct: number;
+    clicked_suspicious_link_uncertain_pct: number;
+    very_confident_total: number;
+    very_confident_clicked_count: number;
+    very_confident_clicked_pct: number;
+    automated_system_useful_combined_count: number;
+    automated_system_useful_combined_pct: number;
+    trust_explainable_yes_pct: number;
+    trust_explainable_yes_or_maybe_pct: number;
+    students_vulnerable_yes_or_maybe_pct: number;
+  };
+  distributions: {
+    year_of_study: SurveyDistributionItem[];
+    email_check_frequency: SurveyDistributionItem[];
+    primary_email_service: SurveyDistributionItem[];
+    heard_about_phishing: SurveyDistributionItem[];
+    knows_phishing_email: SurveyDistributionItem[];
+    received_suspicious_email: SurveyDistributionItem[];
+    action_on_suspicious_email: SurveyDistributionItem[];
+    clicked_suspicious_link: SurveyDistributionItem[];
+    confidence_level: SurveyDistributionItem[];
+    students_vulnerable: SurveyDistributionItem[];
+    automated_system_useful: SurveyDistributionItem[];
+    trust_explainable_system: SurveyDistributionItem[];
+    suspicious_indicators: SurveyDistributionItem[];
+    desired_features: SurveyDistributionItem[];
+  };
+  qualitative_feedback: {
+    total_non_empty_responses: number;
+    substantive_count: number;
+    substantive_suggestions: string[];
+  };
 }

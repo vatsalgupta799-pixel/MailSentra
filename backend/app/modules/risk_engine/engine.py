@@ -40,6 +40,7 @@ class RiskEngine:
         auth_result: Optional[AuthProtocolsResult] = None,
         url_result: Optional[UrlAnalysisResult] = None,
         attachment_result: Optional[AttachmentAnalysisResult] = None,
+        content_result: Optional[Dict[str, Any]] = None,
     ) -> Tuple[float, RiskTier, str, Dict[str, Any]]:
         """Evaluates security findings across all active subsystems.
 
@@ -170,6 +171,69 @@ class RiskEngine:
                 is_suspicious = True
                 base_score = max(base_score, 40.0)
                 contributing_signals.append("[AUTH-DMARC-FAIL] DMARC authentication failed.")
+
+            # SPF SoftFail is a weak/ambiguous signal: record in telemetry without automatically marking malicious
+            if getattr(auth_result, "spf_status", None) == "SOFTFAIL":
+                contributing_signals.append("[AUTH-SPF-SOFTFAIL] SPF SoftFail (~all) observed; requires corroborating signals.")
+
+        # 5. Social-Engineering & Suspicious Content Context (Module 7 Heuristic Baseline)
+        has_credential_solicitation = False
+        if content_result:
+            if content_result.get("analysis_status") == "FAILED":
+                failed_modules.append("ContentSocialEngineeringAnalyzer")
+            if content_result.get("is_suspicious"):
+                is_suspicious = True
+                base_score = max(base_score, 40.0)
+            for cf in content_result.get("findings", []):
+                if cf.get("indicator") == "CREDENTIAL_OR_ACCOUNT_SOLICITATION":
+                    has_credential_solicitation = True
+                if content_result.get("is_suspicious") and cf.get("severity") in ("SUSPICIOUS", "INFO"):
+                    contributing_signals.append(f"[CONTENT-SUSPICIOUS] {cf.get('indicator')}: {cf.get('description')}")
+
+        # 6. Cross-Module Corroborated Phishing Escalation (Remediation D & Phase 2 P1)
+        # Independent high-risk URL indicators OR credential solicitation corroborated by independent identity/envelope spoofing elevate to MALICIOUS
+        has_high_risk_url = False
+        if url_result and url_result.findings:
+            for uf in url_result.findings:
+                reason = uf.reason or ""
+                if any(
+                    tok in reason
+                    for tok in (
+                        "SUBDOMAIN_BRAND_IMPERSONATION",
+                        "IP_HOST_PUBLIC",
+                        "SUSPICIOUS_FILE_EXT",
+                        "SUSPICIOUS_QUERY_PARAM",
+                    )
+                ):
+                    has_high_risk_url = True
+                    break
+
+        has_identity_spoof = False
+        if identity_result and identity_result.findings:
+            for idf in identity_result.findings:
+                if idf.indicator in {
+                    "FROM_RETURN_PATH_MISMATCH",
+                    "FROM_REPLYTO_MISMATCH",
+                    "DISPLAY_NAME_EMAIL_MISMATCH",
+                    "ORGANIZATIONAL_IDENTITY_MISMATCH",
+                    "VIP_IMPERSONATION",
+                    "ORGANIZATIONAL_ROLE_IMPERSONATION",
+                }:
+                    has_identity_spoof = True
+                    break
+
+        if not is_malicious and has_high_risk_url and has_identity_spoof:
+            is_malicious = True
+            base_score = max(base_score, 78.0)
+            contributing_signals.append(
+                "[CORROBORATED-PHISHING] High-risk deceptive URL indicator corroborated by independent sender identity/envelope spoofing."
+            )
+        elif not is_malicious and has_credential_solicitation and has_identity_spoof:
+            is_malicious = True
+            base_score = max(base_score, 78.0)
+            contributing_signals.append(
+                "[CORROBORATED-CREDENTIAL-PHISHING] Credential/account solicitation corroborated by independent sender identity/envelope spoofing."
+            )
 
         # Determine Tier & Summary
         if is_malicious:

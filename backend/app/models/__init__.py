@@ -5,6 +5,7 @@ from app.models.user import User, UserRole
 from app.models.scan import ScanIncident, RiskTier, ScanStatus
 from app.models.alert import Alert, AlertSeverity, AlertStatus
 from app.models.audit import AuditRecord
+from app.models.relay_nonce import RelayNonce
 
 __all__ = [
     "Base",
@@ -17,4 +18,5 @@ __all__ = [
     "AlertSeverity",
     "AlertStatus",
     "AuditRecord",
+    "RelayNonce",
 ]

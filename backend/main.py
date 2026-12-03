@@ -50,20 +50,30 @@ async def lifespan(app: FastAPI):
                 raise RuntimeError(
                     "CRITICAL SECURITY CONFIGURATION ERROR: INITIAL_ADMIN_PASSWORD in production must be at least 12 characters."
                 )
+        if any(origin.strip() == "*" for origin in settings.cors_origins):
+            raise RuntimeError(
+                "CRITICAL SECURITY CONFIGURATION ERROR: Wildcard '*' is forbidden in ALLOWED_ORIGINS in production."
+            )
+        db_url_lower = settings.DATABASE_URL.lower().strip()
+        if not (db_url_lower.startswith("postgresql+asyncpg://") or db_url_lower.startswith("sqlite+aiosqlite:///")):
+            raise RuntimeError(
+                "CRITICAL SECURITY CONFIGURATION ERROR: Invalid DATABASE_URL scheme for async engine."
+            )
 
-    # Create tables if they do not exist (for SQLite dev mode)
-    async with async_engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
-        # Ensure schema migrations apply cleanly to existing SQLite tables
-        from sqlalchemy import text
-        for col_def in [
-            "ALTER TABLE scan_incidents ADD COLUMN tenant_id VARCHAR(64) DEFAULT 'default'",
-            "ALTER TABLE scan_incidents ADD COLUMN created_by_user_id INTEGER",
-        ]:
-            try:
-                await conn.execute(text(col_def))
-            except Exception:
-                pass
+    # Create tables for SQLite dev/test mode; production PostgreSQL uses Alembic migrations
+    if env_clean == "development" or "sqlite" in settings.DATABASE_URL.lower():
+        async with async_engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+            if "sqlite" in settings.DATABASE_URL.lower():
+                from sqlalchemy import text
+                for col_def in [
+                    "ALTER TABLE scan_incidents ADD COLUMN tenant_id VARCHAR(64) DEFAULT 'default'",
+                    "ALTER TABLE scan_incidents ADD COLUMN created_by_user_id INTEGER",
+                ]:
+                    try:
+                        await conn.execute(text(col_def))
+                    except Exception:
+                        pass
     logger.info("Database schema initialized.")
 
     # Administrator Account Provisioning Logic
@@ -163,8 +173,8 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins,
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type", "X-API-Key", "X-Request-ID", "Accept"],
 )
 
 
@@ -177,6 +187,15 @@ async def add_security_headers(request: Request, call_next):
     response.headers["X-XSS-Protection"] = "1; mode=block"
     response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
     response.headers["Permissions-Policy"] = "geolocation=(), microphone=(), camera=()"
+    response.headers["Content-Security-Policy"] = (
+        "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+        "img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; "
+        "frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+    )
+    if settings.ENABLE_HSTS or request.url.scheme == "https":
+        response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
+    if request.url.path.startswith(settings.API_V1_STR) and not request.url.path.endswith("/health"):
+        response.headers["Cache-Control"] = "no-store"
     return response
 
 # Mount API Routers

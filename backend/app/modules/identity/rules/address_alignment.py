@@ -1,14 +1,19 @@
 """Address alignment detection rules (From vs Reply-To and From vs Return-Path)."""
 
 from typing import List, Optional, Set, Tuple
-from app.modules.contracts import ImpersonationFinding, ParsedEmail
+from app.modules.contracts import AuthProtocolsResult, ImpersonationFinding, ParsedEmail
 from app.modules.identity.config import IdentityAnalysisConfig
 from app.modules.identity.domain_utils import is_subdomain_of, normalize_domain
+from app.modules.identity.mailing_list_utils import (
+    domain_matches_mailing_list,
+    extract_mailing_list_context,
+)
 
 
 def check_address_alignment(
     parsed_email: ParsedEmail,
     config: IdentityAnalysisConfig,
+    auth_result: Optional[AuthProtocolsResult] = None,
 ) -> Tuple[Optional[bool], List[ImpersonationFinding]]:
     """Compares From domain against Reply-To and Return-Path observed headers.
 
@@ -28,6 +33,8 @@ def check_address_alignment(
     from_domain = normalize_domain(parsed_email.from_sender.domain)
     if not from_domain:
         return envelope_header_match, findings
+
+    is_mailing_list, list_domains = extract_mailing_list_context(parsed_email, auth_result=auth_result)
 
     # 1. From vs Reply-To domain alignment (inspecting all Reply-To mailboxes)
     reply_to_list = []
@@ -58,15 +65,26 @@ def check_address_alignment(
                     break
 
         if not is_reply_aligned:
-            findings.append(
-                ImpersonationFinding(
-                    indicator="FROM_REPLYTO_MISMATCH",
-                    target_name=reply_to_domain[: config.max_input_length],
-                    similarity_score=0.0,
-                    description=f"Reply-To domain '{reply_to_domain[:100]}' does not match From domain '{from_domain[:100]}'. Note: Mismatch is an identity discrepancy and may occur in legitimate ticketing, support, and marketing services.",
-                    is_vip=False,
+            if is_mailing_list and domain_matches_mailing_list(reply_to_domain, list_domains):
+                findings.append(
+                    ImpersonationFinding(
+                        indicator="MAILING_LIST_REPLYTO_REWRITE",
+                        target_name=reply_to_domain[: config.max_input_length],
+                        similarity_score=0.0,
+                        description=f"Reply-To domain '{reply_to_domain[:100]}' reflects mailing-list infrastructure rewrite (List headers verified).",
+                        is_vip=False,
+                    )
                 )
-            )
+            else:
+                findings.append(
+                    ImpersonationFinding(
+                        indicator="FROM_REPLYTO_MISMATCH",
+                        target_name=reply_to_domain[: config.max_input_length],
+                        similarity_score=0.0,
+                        description=f"Reply-To domain '{reply_to_domain[:100]}' does not match From domain '{from_domain[:100]}'. Note: Mismatch is an identity discrepancy and may occur in legitimate ticketing, support, and marketing services.",
+                        is_vip=False,
+                    )
+                )
 
     # 2. From vs Return-Path domain alignment
     return_path_raw = parsed_email.return_path
@@ -127,6 +145,16 @@ def check_address_alignment(
                             target_name=rp_domain[: config.max_input_length],
                             similarity_score=0.0,
                             description=f"Observed Return-Path uses recognized email service provider bounce domain '{rp_domain[:100]}', distinct from From domain '{from_domain[:100]}'. Note: Recognized ESP infrastructure indicates outsourced delivery and does not establish sender authenticity.",
+                            is_vip=False,
+                        )
+                    )
+                elif is_mailing_list and domain_matches_mailing_list(rp_domain, list_domains):
+                    findings.append(
+                        ImpersonationFinding(
+                            indicator="MAILING_LIST_ENVELOPE_REWRITE",
+                            target_name=rp_domain[: config.max_input_length],
+                            similarity_score=0.0,
+                            description=f"Observed Return-Path '{rp_domain[:100]}' matches mailing-list distribution headers (VERP/list bounce rewrite).",
                             is_vip=False,
                         )
                     )

@@ -1,0 +1,2270 @@
+[
+  {
+    "response_id": 1,
+    "timestamp": "01/12/2026 19:01:17",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "Once a day",
+    "primary_email_service": "Outlook",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "No",
+    "suspicious_indicators": [
+      "Urgent or threatening language",
+      "Suspicious links",
+      "Spelling or grammar mistakes",
+      "Requests for passwords or personal information"
+    ],
+    "action_on_suspicious_email": "Ignore it",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Somewhat confident",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Very useful",
+    "desired_features": [
+      "Suspicious link detection"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 2,
+    "timestamp": "01/12/2026 19:02:48",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "Once a day",
+    "primary_email_service": "Outlook",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "Yes",
+    "suspicious_indicators": [
+      "Suspicious links",
+      "Unexpected attachments",
+      "Spelling or grammar mistakes",
+      "Requests for passwords or personal information"
+    ],
+    "action_on_suspicious_email": "Ignore it",
+    "clicked_suspicious_link": "Yes",
+    "confidence_level": "Not very confident",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Somewhat useful",
+    "desired_features": [
+      "Phishing email detection",
+      "Suspicious link detection",
+      "Malicious attachment detection"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 3,
+    "timestamp": "01/12/2026 19:05:06",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "A few times a week",
+    "primary_email_service": "Outlook",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "Yes",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Urgent or threatening language",
+      "Suspicious links",
+      "Requests for passwords or personal information"
+    ],
+    "action_on_suspicious_email": "Ignore it",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Somewhat confident",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Very useful",
+    "desired_features": [
+      "Phishing email detection"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 4,
+    "timestamp": "01/12/2026 19:07:11",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "A few times a week",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "Yes, but I know very little",
+    "knows_phishing_email": "Somewhat",
+    "received_suspicious_email": "Not sure",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Urgent or threatening language",
+      "Suspicious links",
+      "Unexpected attachments",
+      "Requests for passwords or personal information"
+    ],
+    "action_on_suspicious_email": "Report it",
+    "clicked_suspicious_link": "Not sure",
+    "confidence_level": "Somewhat confident",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Very useful",
+    "desired_features": [
+      "Phishing email detection",
+      "Suspicious link detection",
+      "Sender identity verification",
+      "Malicious attachment detection",
+      "Warning messages for risky emails",
+      "Risk level (Low, Medium, High)"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 5,
+    "timestamp": "01/12/2026 19:09:07",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "A few times a week",
+    "primary_email_service": "Outlook",
+    "heard_about_phishing": "Yes, but I know very little",
+    "knows_phishing_email": "Somewhat",
+    "received_suspicious_email": "No",
+    "suspicious_indicators": [
+      "Urgent or threatening language",
+      "Spelling or grammar mistakes",
+      "Requests for passwords or personal information"
+    ],
+    "action_on_suspicious_email": "Delete it immediately",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Somewhat confident",
+    "students_vulnerable": "Maybe",
+    "automated_system_useful": "Not useful",
+    "desired_features": [
+      "Phishing email detection"
+    ],
+    "trust_explainable_system": "Maybe",
+    "additional_suggestions": "Na"
+  },
+  {
+    "response_id": 6,
+    "timestamp": "01/12/2026 19:13:32",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "A few times a week",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "Yes, but I know very little",
+    "knows_phishing_email": "No",
+    "received_suspicious_email": "Not sure",
+    "suspicious_indicators": [
+      "I am not sure"
+    ],
+    "action_on_suspicious_email": "Delete it immediately",
+    "clicked_suspicious_link": "Not sure",
+    "confidence_level": "Somewhat confident",
+    "students_vulnerable": "Maybe",
+    "automated_system_useful": "Somewhat useful",
+    "desired_features": [
+      "Warning messages for risky emails"
+    ],
+    "trust_explainable_system": "Maybe",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 7,
+    "timestamp": "01/12/2026 19:13:42",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "A few times a week",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "Yes, but I know very little",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "No",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Suspicious links",
+      "Unexpected attachments"
+    ],
+    "action_on_suspicious_email": "Ignore it",
+    "clicked_suspicious_link": "Yes",
+    "confidence_level": "Somewhat confident",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Somewhat useful",
+    "desired_features": [
+      "Phishing email detection",
+      "Malicious attachment detection",
+      "Risk level (Low, Medium, High)"
+    ],
+    "trust_explainable_system": "Maybe",
+    "additional_suggestions": "Reporting for phishing emails that immediately blocks the sender across the entire organization"
+  },
+  {
+    "response_id": 8,
+    "timestamp": "01/12/2026 19:19:23",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "Several times a day",
+    "primary_email_service": "Outlook",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Somewhat",
+    "received_suspicious_email": "No",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Urgent or threatening language",
+      "Suspicious links",
+      "Unexpected attachments",
+      "Spelling or grammar mistakes",
+      "Requests for passwords or personal information",
+      "I am not sure"
+    ],
+    "action_on_suspicious_email": "Report it",
+    "clicked_suspicious_link": "Yes",
+    "confidence_level": "Not confident at all",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Very useful",
+    "desired_features": [
+      "Phishing email detection",
+      "Suspicious link detection",
+      "Sender identity verification",
+      "Malicious attachment detection",
+      "Warning messages for risky emails",
+      "Risk level (Low, Medium, High)"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 9,
+    "timestamp": "01/12/2026 19:20:00",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "Rarely",
+    "primary_email_service": "Outlook",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Somewhat",
+    "received_suspicious_email": "Yes",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Urgent or threatening language",
+      "Suspicious links",
+      "Requests for passwords or personal information"
+    ],
+    "action_on_suspicious_email": "Ignore it",
+    "clicked_suspicious_link": "Not sure",
+    "confidence_level": "Not very confident",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Somewhat useful",
+    "desired_features": [
+      "Phishing email detection",
+      "Suspicious link detection",
+      "Sender identity verification",
+      "Malicious attachment detection",
+      "Warning messages for risky emails"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 10,
+    "timestamp": "01/12/2026 19:21:04",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "Rarely",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "Yes",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Urgent or threatening language",
+      "Suspicious links",
+      "Unexpected attachments",
+      "Requests for passwords or personal information"
+    ],
+    "action_on_suspicious_email": "Report it",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Somewhat confident",
+    "students_vulnerable": "Maybe",
+    "automated_system_useful": "Very useful",
+    "desired_features": [
+      "Phishing email detection",
+      "Suspicious link detection",
+      "Malicious attachment detection"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 11,
+    "timestamp": "01/12/2026 19:24:35",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "Several times a day",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "Yes, but I know very little",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "Yes",
+    "suspicious_indicators": [
+      "Urgent or threatening language",
+      "Suspicious links",
+      "Unexpected attachments",
+      "Spelling or grammar mistakes",
+      "Requests for passwords or personal information"
+    ],
+    "action_on_suspicious_email": "Ignore it",
+    "clicked_suspicious_link": "Not sure",
+    "confidence_level": "Somewhat confident",
+    "students_vulnerable": "Maybe",
+    "automated_system_useful": "Very useful",
+    "desired_features": [
+      "Phishing email detection",
+      "Suspicious link detection",
+      "Sender identity verification",
+      "Malicious attachment detection",
+      "Warning messages for risky emails",
+      "Risk level (Low, Medium, High)"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 12,
+    "timestamp": "01/12/2026 19:31:09",
+    "year_of_study": "2nd Year",
+    "email_check_frequency": "A few times a week",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "No",
+    "knows_phishing_email": "No",
+    "received_suspicious_email": "Not sure",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Urgent or threatening language",
+      "Requests for passwords or personal information",
+      "I am not sure"
+    ],
+    "action_on_suspicious_email": "Ignore it",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Not very confident",
+    "students_vulnerable": "No",
+    "automated_system_useful": "Not useful",
+    "desired_features": [
+      "Phishing email detection",
+      "Sender identity verification",
+      "Risk level (Low, Medium, High)"
+    ],
+    "trust_explainable_system": "Maybe",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 13,
+    "timestamp": "01/12/2026 19:34:10",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "Several times a day",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "Yes",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Urgent or threatening language",
+      "Suspicious links",
+      "Unexpected attachments",
+      "Requests for passwords or personal information"
+    ],
+    "action_on_suspicious_email": "Report it",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Very confident",
+    "students_vulnerable": "Maybe",
+    "automated_system_useful": "Very useful",
+    "desired_features": [
+      "Phishing email detection",
+      "Suspicious link detection",
+      "Sender identity verification",
+      "Malicious attachment detection",
+      "Warning messages for risky emails",
+      "Risk level (Low, Medium, High)"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 14,
+    "timestamp": "01/12/2026 19:36:51",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "A few times a week",
+    "primary_email_service": "Outlook",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "Not sure",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Urgent or threatening language",
+      "Suspicious links",
+      "Requests for passwords or personal information"
+    ],
+    "action_on_suspicious_email": "Report it",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Somewhat confident",
+    "students_vulnerable": "No",
+    "automated_system_useful": "Very useful",
+    "desired_features": [
+      "Phishing email detection",
+      "Sender identity verification",
+      "Malicious attachment detection",
+      "Warning messages for risky emails"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 15,
+    "timestamp": "01/12/2026 19:38:30",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "Rarely",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Somewhat",
+    "received_suspicious_email": "Not sure",
+    "suspicious_indicators": [
+      "Suspicious links",
+      "Requests for passwords or personal information"
+    ],
+    "action_on_suspicious_email": "Ignore it",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Somewhat confident",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Very useful",
+    "desired_features": [
+      "Phishing email detection",
+      "Suspicious link detection",
+      "Sender identity verification",
+      "Malicious attachment detection",
+      "Warning messages for risky emails",
+      "Risk level (Low, Medium, High)"
+    ],
+    "trust_explainable_system": "Maybe",
+    "additional_suggestions": "easy to understand ui for parents or senior citizens as they are most prone to these attacks"
+  },
+  {
+    "response_id": 16,
+    "timestamp": "01/12/2026 19:39:39",
+    "year_of_study": "4th Year",
+    "email_check_frequency": "Rarely",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "Yes",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Urgent or threatening language",
+      "Suspicious links",
+      "Unexpected attachments",
+      "Spelling or grammar mistakes",
+      "Requests for passwords or personal information"
+    ],
+    "action_on_suspicious_email": "Report it",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Somewhat confident",
+    "students_vulnerable": "Maybe",
+    "automated_system_useful": "Somewhat useful",
+    "desired_features": [
+      "Phishing email detection",
+      "Malicious attachment detection",
+      "Risk level (Low, Medium, High)"
+    ],
+    "trust_explainable_system": "Maybe",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 17,
+    "timestamp": "01/12/2026 19:42:09",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "A few times a week",
+    "primary_email_service": "Outlook",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "Yes",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Requests for passwords or personal information"
+    ],
+    "action_on_suspicious_email": "Ignore it",
+    "clicked_suspicious_link": "Not sure",
+    "confidence_level": "Somewhat confident",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Very useful",
+    "desired_features": [
+      "Phishing email detection",
+      "Suspicious link detection",
+      "Malicious attachment detection",
+      "Warning messages for risky emails"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 18,
+    "timestamp": "01/12/2026 19:42:16",
+    "year_of_study": "4th Year",
+    "email_check_frequency": "Several times a day",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "Yes",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Urgent or threatening language",
+      "Suspicious links",
+      "Unexpected attachments",
+      "Requests for passwords or personal information"
+    ],
+    "action_on_suspicious_email": "Report it",
+    "clicked_suspicious_link": "Yes",
+    "confidence_level": "Very confident",
+    "students_vulnerable": "Maybe",
+    "automated_system_useful": "Somewhat useful",
+    "desired_features": [
+      "Phishing email detection",
+      "Sender identity verification",
+      "Malicious attachment detection",
+      "Warning messages for risky emails",
+      "Risk level (Low, Medium, High)"
+    ],
+    "trust_explainable_system": "Maybe",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 19,
+    "timestamp": "01/12/2026 19:42:23",
+    "year_of_study": "1st Year",
+    "email_check_frequency": "Several times a day",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "Yes, but I know very little",
+    "knows_phishing_email": "No",
+    "received_suspicious_email": "Not sure",
+    "suspicious_indicators": [
+      "Suspicious links"
+    ],
+    "action_on_suspicious_email": "Delete it immediately",
+    "clicked_suspicious_link": "Not sure",
+    "confidence_level": "Not very confident",
+    "students_vulnerable": "Maybe",
+    "automated_system_useful": "Very useful",
+    "desired_features": [
+      "Warning messages for risky emails"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 20,
+    "timestamp": "01/12/2026 19:45:52",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "Rarely",
+    "primary_email_service": "University email",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "Yes",
+    "suspicious_indicators": [
+      "Suspicious links",
+      "Requests for passwords or personal information"
+    ],
+    "action_on_suspicious_email": "Ignore it",
+    "clicked_suspicious_link": "Not sure",
+    "confidence_level": "Very confident",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Very useful",
+    "desired_features": [
+      "Phishing email detection",
+      "Suspicious link detection",
+      "Sender identity verification",
+      "Malicious attachment detection",
+      "Warning messages for risky emails",
+      "Risk level (Low, Medium, High)"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": "No"
+  },
+  {
+    "response_id": 21,
+    "timestamp": "01/12/2026 19:46:02",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "Several times a day",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "Yes",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Urgent or threatening language",
+      "Suspicious links",
+      "Unexpected attachments"
+    ],
+    "action_on_suspicious_email": "Report it",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Somewhat confident",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Very useful",
+    "desired_features": [
+      "Phishing email detection",
+      "Suspicious link detection",
+      "Warning messages for risky emails",
+      "Risk level (Low, Medium, High)"
+    ],
+    "trust_explainable_system": "Maybe",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 22,
+    "timestamp": "01/12/2026 19:47:52",
+    "year_of_study": "2nd Year",
+    "email_check_frequency": "Once a day",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "Yes, but I know very little",
+    "knows_phishing_email": "Somewhat",
+    "received_suspicious_email": "Yes",
+    "suspicious_indicators": [
+      "Urgent or threatening language"
+    ],
+    "action_on_suspicious_email": "Report it",
+    "clicked_suspicious_link": "Yes",
+    "confidence_level": "Not very confident",
+    "students_vulnerable": "Maybe",
+    "automated_system_useful": "Somewhat useful",
+    "desired_features": [
+      "Suspicious link detection"
+    ],
+    "trust_explainable_system": "Maybe",
+    "additional_suggestions": "No comments"
+  },
+  {
+    "response_id": 23,
+    "timestamp": "01/12/2026 19:49:30",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "A few times a week",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Somewhat",
+    "received_suspicious_email": "No",
+    "suspicious_indicators": [
+      "Urgent or threatening language",
+      "Unexpected attachments",
+      "Spelling or grammar mistakes"
+    ],
+    "action_on_suspicious_email": "Delete it immediately",
+    "clicked_suspicious_link": "Yes",
+    "confidence_level": "Very confident",
+    "students_vulnerable": "No",
+    "automated_system_useful": "Not useful",
+    "desired_features": [
+      "Suspicious link detection",
+      "Sender identity verification",
+      "Warning messages for risky emails"
+    ],
+    "trust_explainable_system": "Maybe",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 24,
+    "timestamp": "01/12/2026 19:49:41",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "Several times a day",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "No",
+    "suspicious_indicators": [
+      "Urgent or threatening language"
+    ],
+    "action_on_suspicious_email": "Ignore it",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Somewhat confident",
+    "students_vulnerable": "No",
+    "automated_system_useful": "Very useful",
+    "desired_features": [
+      "Phishing email detection",
+      "Suspicious link detection",
+      "Sender identity verification",
+      "Malicious attachment detection"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 25,
+    "timestamp": "01/12/2026 19:54:02",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "Several times a day",
+    "primary_email_service": "Outlook",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "Not sure",
+    "suspicious_indicators": [
+      "Suspicious links",
+      "Requests for passwords or personal information"
+    ],
+    "action_on_suspicious_email": "Ignore it",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Somewhat confident",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Somewhat useful",
+    "desired_features": [
+      "Phishing email detection",
+      "Suspicious link detection",
+      "Malicious attachment detection",
+      "Risk level (Low, Medium, High)"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 26,
+    "timestamp": "01/12/2026 19:59:45",
+    "year_of_study": "1st Year",
+    "email_check_frequency": "Several times a day",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "No",
+    "suspicious_indicators": [
+      "Unknown sender"
+    ],
+    "action_on_suspicious_email": "Delete it immediately",
+    "clicked_suspicious_link": "Yes",
+    "confidence_level": "Very confident",
+    "students_vulnerable": "Maybe",
+    "automated_system_useful": "Not sure",
+    "desired_features": [
+      "Risk level (Low, Medium, High)"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": "Ss"
+  },
+  {
+    "response_id": 27,
+    "timestamp": "01/12/2026 20:02:41",
+    "year_of_study": "4th Year",
+    "email_check_frequency": "A few times a week",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "Yes, but I know very little",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "Yes",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Suspicious links",
+      "Unexpected attachments"
+    ],
+    "action_on_suspicious_email": "Ignore it",
+    "clicked_suspicious_link": "Yes",
+    "confidence_level": "Somewhat confident",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Very useful",
+    "desired_features": [
+      "Suspicious link detection",
+      "Sender identity verification"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 28,
+    "timestamp": "01/12/2026 20:11:59",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "A few times a week",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "Not sure",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Urgent or threatening language",
+      "Suspicious links",
+      "Requests for passwords or personal information"
+    ],
+    "action_on_suspicious_email": "Report it",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Very confident",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Very useful",
+    "desired_features": [
+      "Phishing email detection",
+      "Suspicious link detection",
+      "Sender identity verification",
+      "Malicious attachment detection",
+      "Warning messages for risky emails",
+      "Risk level (Low, Medium, High)"
+    ],
+    "trust_explainable_system": "Maybe",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 29,
+    "timestamp": "01/12/2026 20:26:20",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "Rarely",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "No",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Urgent or threatening language",
+      "Suspicious links",
+      "Unexpected attachments",
+      "Spelling or grammar mistakes",
+      "Requests for passwords or personal information"
+    ],
+    "action_on_suspicious_email": "Report it",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Somewhat confident",
+    "students_vulnerable": "Maybe",
+    "automated_system_useful": "Somewhat useful",
+    "desired_features": [
+      "Phishing email detection",
+      "Suspicious link detection",
+      "Sender identity verification",
+      "Malicious attachment detection",
+      "Warning messages for risky emails",
+      "Risk level (Low, Medium, High)"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 30,
+    "timestamp": "01/12/2026 20:40:03",
+    "year_of_study": "4th Year",
+    "email_check_frequency": "Several times a day",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "Yes",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Urgent or threatening language",
+      "Suspicious links",
+      "Unexpected attachments"
+    ],
+    "action_on_suspicious_email": "Report it",
+    "clicked_suspicious_link": "Not sure",
+    "confidence_level": "Somewhat confident",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Very useful",
+    "desired_features": [
+      "Phishing email detection",
+      "Suspicious link detection",
+      "Malicious attachment detection",
+      "Warning messages for risky emails"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 31,
+    "timestamp": "01/12/2026 20:41:09",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "A few times a week",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "Yes",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Suspicious links"
+    ],
+    "action_on_suspicious_email": "Report it",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Somewhat confident",
+    "students_vulnerable": "No",
+    "automated_system_useful": "Not sure",
+    "desired_features": [
+      "Sender identity verification"
+    ],
+    "trust_explainable_system": "Maybe",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 32,
+    "timestamp": "01/12/2026 20:43:24",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "Several times a day",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "Yes",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Urgent or threatening language",
+      "Suspicious links",
+      "Unexpected attachments",
+      "Requests for passwords or personal information"
+    ],
+    "action_on_suspicious_email": "Report it",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Very confident",
+    "students_vulnerable": "Maybe",
+    "automated_system_useful": "Very useful",
+    "desired_features": [
+      "Phishing email detection",
+      "Suspicious link detection",
+      "Sender identity verification",
+      "Malicious attachment detection",
+      "Warning messages for risky emails"
+    ],
+    "trust_explainable_system": "Maybe",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 33,
+    "timestamp": "01/12/2026 20:43:49",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "Several times a day",
+    "primary_email_service": "Outlook",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "Yes",
+    "suspicious_indicators": [
+      "Urgent or threatening language",
+      "Suspicious links",
+      "Unexpected attachments",
+      "Spelling or grammar mistakes",
+      "Requests for passwords or personal information"
+    ],
+    "action_on_suspicious_email": "Report it",
+    "clicked_suspicious_link": "Yes",
+    "confidence_level": "Somewhat confident",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Very useful",
+    "desired_features": [
+      "Phishing email detection",
+      "Suspicious link detection",
+      "Sender identity verification",
+      "Malicious attachment detection"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 34,
+    "timestamp": "01/12/2026 20:44:06",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "Several times a day",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "No",
+    "suspicious_indicators": [
+      "Urgent or threatening language",
+      "Suspicious links",
+      "Unexpected attachments",
+      "Requests for passwords or personal information"
+    ],
+    "action_on_suspicious_email": "Ignore it",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Somewhat confident",
+    "students_vulnerable": "Maybe",
+    "automated_system_useful": "Very useful",
+    "desired_features": [
+      "Warning messages for risky emails"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 35,
+    "timestamp": "01/12/2026 20:44:11",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "A few times a week",
+    "primary_email_service": "Outlook",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "Yes",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Suspicious links",
+      "Unexpected attachments"
+    ],
+    "action_on_suspicious_email": "Ignore it",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Somewhat confident",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Somewhat useful",
+    "desired_features": [
+      "Phishing email detection",
+      "Suspicious link detection",
+      "Sender identity verification",
+      "Malicious attachment detection",
+      "Warning messages for risky emails",
+      "Risk level (Low, Medium, High)"
+    ],
+    "trust_explainable_system": "Maybe",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 36,
+    "timestamp": "01/12/2026 20:44:37",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "Several times a day",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "Yes",
+    "suspicious_indicators": [
+      "Urgent or threatening language",
+      "Suspicious links",
+      "Spelling or grammar mistakes",
+      "Requests for passwords or personal information"
+    ],
+    "action_on_suspicious_email": "Report it",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Very confident",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Very useful",
+    "desired_features": [
+      "Suspicious link detection",
+      "Malicious attachment detection"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 37,
+    "timestamp": "01/12/2026 20:45:37",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "Several times a day",
+    "primary_email_service": "University email",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "No",
+    "suspicious_indicators": [
+      "Urgent or threatening language",
+      "Suspicious links",
+      "Spelling or grammar mistakes",
+      "Requests for passwords or personal information"
+    ],
+    "action_on_suspicious_email": "Report it",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Somewhat confident",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Somewhat useful",
+    "desired_features": [
+      "Phishing email detection"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 38,
+    "timestamp": "01/12/2026 20:47:24",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "Several times a day",
+    "primary_email_service": "Outlook",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "Yes",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Urgent or threatening language",
+      "Suspicious links",
+      "Unexpected attachments",
+      "Spelling or grammar mistakes",
+      "Requests for passwords or personal information"
+    ],
+    "action_on_suspicious_email": "Report it",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Very confident",
+    "students_vulnerable": "Maybe",
+    "automated_system_useful": "Very useful",
+    "desired_features": [
+      "Phishing email detection",
+      "Suspicious link detection",
+      "Malicious attachment detection",
+      "Warning messages for risky emails"
+    ],
+    "trust_explainable_system": "Maybe",
+    "additional_suggestions": "I would suggest adding real-time phishing detection, automatic spam filtering, suspicious link scanning, attachment malware detection, multi-factor authentication, and instant alerts for suspicious login attempts"
+  },
+  {
+    "response_id": 39,
+    "timestamp": "01/12/2026 20:47:44",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "Several times a day",
+    "primary_email_service": "University email",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "No",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Urgent or threatening language",
+      "Suspicious links",
+      "Unexpected attachments",
+      "Spelling or grammar mistakes",
+      "Requests for passwords or personal information"
+    ],
+    "action_on_suspicious_email": "Delete it immediately",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Somewhat confident",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Somewhat useful",
+    "desired_features": [
+      "Phishing email detection",
+      "Suspicious link detection",
+      "Sender identity verification",
+      "Malicious attachment detection",
+      "Warning messages for risky emails"
+    ],
+    "trust_explainable_system": "Maybe",
+    "additional_suggestions": "…"
+  },
+  {
+    "response_id": 40,
+    "timestamp": "01/12/2026 20:49:21",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "Several times a day",
+    "primary_email_service": "Outlook",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "Yes",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Urgent or threatening language",
+      "Suspicious links"
+    ],
+    "action_on_suspicious_email": "Ignore it",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Somewhat confident",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Very useful",
+    "desired_features": [
+      "Phishing email detection",
+      "Suspicious link detection",
+      "Risk level (Low, Medium, High)"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 41,
+    "timestamp": "01/12/2026 20:53:39",
+    "year_of_study": "4th Year",
+    "email_check_frequency": "Once a day",
+    "primary_email_service": "University email",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "Yes",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Urgent or threatening language",
+      "Suspicious links",
+      "Requests for passwords or personal information",
+      "I am not sure"
+    ],
+    "action_on_suspicious_email": "Report it",
+    "clicked_suspicious_link": "Not sure",
+    "confidence_level": "Not confident at all",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Very useful",
+    "desired_features": [
+      "Phishing email detection",
+      "Suspicious link detection",
+      "Sender identity verification",
+      "Malicious attachment detection",
+      "Warning messages for risky emails",
+      "Risk level (Low, Medium, High)"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 42,
+    "timestamp": "01/12/2026 20:57:38",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "Once a day",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "Not sure",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Suspicious links",
+      "Unexpected attachments",
+      "Requests for passwords or personal information"
+    ],
+    "action_on_suspicious_email": "Report it",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Somewhat confident",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Somewhat useful",
+    "desired_features": [
+      "Phishing email detection",
+      "Suspicious link detection",
+      "Sender identity verification"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 43,
+    "timestamp": "01/12/2026 21:01:07",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "A few times a week",
+    "primary_email_service": "Outlook",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Somewhat",
+    "received_suspicious_email": "No",
+    "suspicious_indicators": [
+      "Urgent or threatening language"
+    ],
+    "action_on_suspicious_email": "Report it",
+    "clicked_suspicious_link": "Not sure",
+    "confidence_level": "Not very confident",
+    "students_vulnerable": "Maybe",
+    "automated_system_useful": "Somewhat useful",
+    "desired_features": [
+      "Warning messages for risky emails"
+    ],
+    "trust_explainable_system": "Maybe",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 44,
+    "timestamp": "01/12/2026 21:06:32",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "A few times a week",
+    "primary_email_service": "University email",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "Yes",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Urgent or threatening language",
+      "Suspicious links",
+      "Unexpected attachments",
+      "Spelling or grammar mistakes",
+      "Requests for passwords or personal information"
+    ],
+    "action_on_suspicious_email": "Ignore it",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Somewhat confident",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Very useful",
+    "desired_features": [
+      "Phishing email detection",
+      "Suspicious link detection",
+      "Sender identity verification",
+      "Malicious attachment detection",
+      "Warning messages for risky emails",
+      "Risk level (Low, Medium, High)"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": "An option to report it where it could be checked in sandbox env by cyber security professionals"
+  },
+  {
+    "response_id": 45,
+    "timestamp": "01/12/2026 21:08:07",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "Several times a day",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "Yes, but I know very little",
+    "knows_phishing_email": "Somewhat",
+    "received_suspicious_email": "Not sure",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Suspicious links",
+      "Requests for passwords or personal information"
+    ],
+    "action_on_suspicious_email": "Report it",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Somewhat confident",
+    "students_vulnerable": "Maybe",
+    "automated_system_useful": "Very useful",
+    "desired_features": [
+      "Phishing email detection"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 46,
+    "timestamp": "01/12/2026 21:09:51",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "Several times a day",
+    "primary_email_service": "Outlook",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "No",
+    "suspicious_indicators": [
+      "Urgent or threatening language",
+      "Suspicious links",
+      "Unexpected attachments",
+      "Requests for passwords or personal information"
+    ],
+    "action_on_suspicious_email": "Report it",
+    "clicked_suspicious_link": "Yes",
+    "confidence_level": "Very confident",
+    "students_vulnerable": "Maybe",
+    "automated_system_useful": "Somewhat useful",
+    "desired_features": [
+      "Sender identity verification"
+    ],
+    "trust_explainable_system": "Maybe",
+    "additional_suggestions": "Take caution"
+  },
+  {
+    "response_id": 47,
+    "timestamp": "01/12/2026 21:16:22",
+    "year_of_study": "2nd Year",
+    "email_check_frequency": "A few times a week",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "Yes, but I know very little",
+    "knows_phishing_email": "Somewhat",
+    "received_suspicious_email": "Yes",
+    "suspicious_indicators": [
+      "Suspicious links",
+      "Unexpected attachments",
+      "Spelling or grammar mistakes"
+    ],
+    "action_on_suspicious_email": "Report it",
+    "clicked_suspicious_link": "Yes",
+    "confidence_level": "Somewhat confident",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Somewhat useful",
+    "desired_features": [
+      "Phishing email detection",
+      "Sender identity verification",
+      "Malicious attachment detection"
+    ],
+    "trust_explainable_system": "Maybe",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 48,
+    "timestamp": "01/12/2026 21:22:30",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "Several times a day",
+    "primary_email_service": "Outlook",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "Yes",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Suspicious links",
+      "Spelling or grammar mistakes",
+      "Requests for passwords or personal information"
+    ],
+    "action_on_suspicious_email": "Delete it immediately",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Very confident",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Somewhat useful",
+    "desired_features": [
+      "Phishing email detection",
+      "Suspicious link detection",
+      "Warning messages for risky emails",
+      "Risk level (Low, Medium, High)"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 49,
+    "timestamp": "01/12/2026 21:23:09",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "Once a day",
+    "primary_email_service": "Outlook",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "Yes",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Suspicious links",
+      "Unexpected attachments",
+      "Requests for passwords or personal information"
+    ],
+    "action_on_suspicious_email": "Report it",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Somewhat confident",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Very useful",
+    "desired_features": [
+      "Phishing email detection",
+      "Suspicious link detection",
+      "Sender identity verification",
+      "Malicious attachment detection",
+      "Warning messages for risky emails",
+      "Risk level (Low, Medium, High)"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 50,
+    "timestamp": "01/12/2026 21:30:36",
+    "year_of_study": "2nd Year",
+    "email_check_frequency": "Rarely",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "Yes, but I know very little",
+    "knows_phishing_email": "Somewhat",
+    "received_suspicious_email": "Not sure",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Suspicious links",
+      "I am not sure"
+    ],
+    "action_on_suspicious_email": "Report it",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Somewhat confident",
+    "students_vulnerable": "Maybe",
+    "automated_system_useful": "Somewhat useful",
+    "desired_features": [
+      "Phishing email detection",
+      "Suspicious link detection"
+    ],
+    "trust_explainable_system": "Maybe",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 51,
+    "timestamp": "01/12/2026 21:38:31",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "Rarely",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "Yes",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Urgent or threatening language",
+      "Suspicious links"
+    ],
+    "action_on_suspicious_email": "Report it",
+    "clicked_suspicious_link": "Yes",
+    "confidence_level": "Somewhat confident",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Somewhat useful",
+    "desired_features": [
+      "Suspicious link detection",
+      "Sender identity verification",
+      "Warning messages for risky emails"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": "Xxd"
+  },
+  {
+    "response_id": 52,
+    "timestamp": "01/12/2026 21:48:43",
+    "year_of_study": "4th Year",
+    "email_check_frequency": "Once a day",
+    "primary_email_service": "Outlook",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "Yes",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Suspicious links"
+    ],
+    "action_on_suspicious_email": "Ignore it",
+    "clicked_suspicious_link": "Yes",
+    "confidence_level": "Very confident",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Very useful",
+    "desired_features": [
+      "Phishing email detection"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 53,
+    "timestamp": "01/12/2026 21:54:29",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "Rarely",
+    "primary_email_service": "Outlook",
+    "heard_about_phishing": "No",
+    "knows_phishing_email": "No",
+    "received_suspicious_email": "Not sure",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Urgent or threatening language",
+      "Suspicious links",
+      "Unexpected attachments",
+      "Requests for passwords or personal information"
+    ],
+    "action_on_suspicious_email": "Report it",
+    "clicked_suspicious_link": "Not sure",
+    "confidence_level": "Not very confident",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Very useful",
+    "desired_features": [
+      "Phishing email detection",
+      "Suspicious link detection",
+      "Sender identity verification",
+      "Malicious attachment detection",
+      "Warning messages for risky emails",
+      "Risk level (Low, Medium, High)"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 54,
+    "timestamp": "01/12/2026 21:55:18",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "Several times a day",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "No",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Urgent or threatening language",
+      "Suspicious links",
+      "Unexpected attachments",
+      "Spelling or grammar mistakes",
+      "Requests for passwords or personal information"
+    ],
+    "action_on_suspicious_email": "Report it",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Very confident",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Somewhat useful",
+    "desired_features": [
+      "Phishing email detection",
+      "Suspicious link detection",
+      "Sender identity verification"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 55,
+    "timestamp": "01/12/2026 21:57:23",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "A few times a week",
+    "primary_email_service": "Outlook",
+    "heard_about_phishing": "No",
+    "knows_phishing_email": "No",
+    "received_suspicious_email": "Not sure",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Urgent or threatening language",
+      "Suspicious links",
+      "Unexpected attachments",
+      "Requests for passwords or personal information"
+    ],
+    "action_on_suspicious_email": "Report it",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Not very confident",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Not sure",
+    "desired_features": [
+      "Warning messages for risky emails"
+    ],
+    "trust_explainable_system": "Maybe",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 56,
+    "timestamp": "01/12/2026 21:58:30",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "Several times a day",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "Yes",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Urgent or threatening language",
+      "Suspicious links",
+      "Unexpected attachments",
+      "Spelling or grammar mistakes",
+      "Requests for passwords or personal information"
+    ],
+    "action_on_suspicious_email": "Report it",
+    "clicked_suspicious_link": "Not sure",
+    "confidence_level": "Somewhat confident",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Somewhat useful",
+    "desired_features": [
+      "Sender identity verification",
+      "Malicious attachment detection",
+      "Risk level (Low, Medium, High)"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 57,
+    "timestamp": "01/12/2026 21:59:08",
+    "year_of_study": "1st Year",
+    "email_check_frequency": "A few times a week",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "Yes",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Urgent or threatening language",
+      "Suspicious links",
+      "Unexpected attachments",
+      "Spelling or grammar mistakes",
+      "Requests for passwords or personal information"
+    ],
+    "action_on_suspicious_email": "Ignore it",
+    "clicked_suspicious_link": "Yes",
+    "confidence_level": "Very confident",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Very useful",
+    "desired_features": [
+      "Phishing email detection",
+      "Suspicious link detection",
+      "Sender identity verification",
+      "Malicious attachment detection",
+      "Warning messages for risky emails",
+      "Risk level (Low, Medium, High)"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": "I think it's perfect"
+  },
+  {
+    "response_id": 58,
+    "timestamp": "01/12/2026 22:01:12",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "Once a day",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "No",
+    "knows_phishing_email": "No",
+    "received_suspicious_email": "Not sure",
+    "suspicious_indicators": [
+      "Urgent or threatening language",
+      "Suspicious links"
+    ],
+    "action_on_suspicious_email": "Report it",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Not confident at all",
+    "students_vulnerable": "Maybe",
+    "automated_system_useful": "Somewhat useful",
+    "desired_features": [
+      "Sender identity verification",
+      "Malicious attachment detection"
+    ],
+    "trust_explainable_system": "Maybe",
+    "additional_suggestions": "Nothings"
+  },
+  {
+    "response_id": 59,
+    "timestamp": "01/12/2026 22:01:12",
+    "year_of_study": "2nd Year",
+    "email_check_frequency": "A few times a week",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "Yes, but I know very little",
+    "knows_phishing_email": "Somewhat",
+    "received_suspicious_email": "Yes",
+    "suspicious_indicators": [
+      "Requests for passwords or personal information"
+    ],
+    "action_on_suspicious_email": "Report it",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Not very confident",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Very useful",
+    "desired_features": [
+      "Phishing email detection"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 60,
+    "timestamp": "01/12/2026 22:01:55",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "Several times a day",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Somewhat",
+    "received_suspicious_email": "No",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Urgent or threatening language",
+      "Suspicious links",
+      "Requests for passwords or personal information"
+    ],
+    "action_on_suspicious_email": "Delete it immediately",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Very confident",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Somewhat useful",
+    "desired_features": [
+      "Phishing email detection",
+      "Suspicious link detection",
+      "Warning messages for risky emails"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": "Everything"
+  },
+  {
+    "response_id": 61,
+    "timestamp": "01/12/2026 22:08:59",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "Several times a day",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Somewhat",
+    "received_suspicious_email": "No",
+    "suspicious_indicators": [
+      "Urgent or threatening language",
+      "Suspicious links",
+      "Unexpected attachments",
+      "Requests for passwords or personal information"
+    ],
+    "action_on_suspicious_email": "Report it",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Somewhat confident",
+    "students_vulnerable": "Maybe",
+    "automated_system_useful": "Somewhat useful",
+    "desired_features": [
+      "Malicious attachment detection",
+      "Warning messages for risky emails"
+    ],
+    "trust_explainable_system": "Maybe",
+    "additional_suggestions": "Behavioral AI models that learn each user's normal communication patterns and flag anomalies (unusual sender, tone, request timing"
+  },
+  {
+    "response_id": 62,
+    "timestamp": "01/12/2026 22:09:46",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "Once a day",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "Yes, but I know very little",
+    "knows_phishing_email": "Somewhat",
+    "received_suspicious_email": "Not sure",
+    "suspicious_indicators": [
+      "Urgent or threatening language"
+    ],
+    "action_on_suspicious_email": "Open its links to check",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Somewhat confident",
+    "students_vulnerable": "Maybe",
+    "automated_system_useful": "Somewhat useful",
+    "desired_features": [
+      "Sender identity verification"
+    ],
+    "trust_explainable_system": "Maybe",
+    "additional_suggestions": "Nothing"
+  },
+  {
+    "response_id": 63,
+    "timestamp": "01/12/2026 22:13:29",
+    "year_of_study": "2nd Year",
+    "email_check_frequency": "A few times a week",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "Yes, but I know very little",
+    "knows_phishing_email": "Somewhat",
+    "received_suspicious_email": "No",
+    "suspicious_indicators": [
+      "Suspicious links"
+    ],
+    "action_on_suspicious_email": "Report it",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Not very confident",
+    "students_vulnerable": "No",
+    "automated_system_useful": "Somewhat useful",
+    "desired_features": [
+      "Suspicious link detection"
+    ],
+    "trust_explainable_system": "Maybe",
+    "additional_suggestions": "Yoo"
+  },
+  {
+    "response_id": 64,
+    "timestamp": "01/12/2026 22:15:05",
+    "year_of_study": "2nd Year",
+    "email_check_frequency": "Several times a day",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "Yes, but I know very little",
+    "knows_phishing_email": "Somewhat",
+    "received_suspicious_email": "No",
+    "suspicious_indicators": [
+      "Suspicious links"
+    ],
+    "action_on_suspicious_email": "Report it",
+    "clicked_suspicious_link": "Yes",
+    "confidence_level": "Somewhat confident",
+    "students_vulnerable": "No",
+    "automated_system_useful": "Somewhat useful",
+    "desired_features": [
+      "Phishing email detection"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": "Hehe"
+  },
+  {
+    "response_id": 65,
+    "timestamp": "01/12/2026 22:15:39",
+    "year_of_study": "2nd Year",
+    "email_check_frequency": "Once a day",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "Yes, but I know very little",
+    "knows_phishing_email": "Somewhat",
+    "received_suspicious_email": "Yes",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Urgent or threatening language",
+      "Suspicious links"
+    ],
+    "action_on_suspicious_email": "Report it",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Somewhat confident",
+    "students_vulnerable": "No",
+    "automated_system_useful": "Somewhat useful",
+    "desired_features": [
+      "Phishing email detection",
+      "Suspicious link detection",
+      "Malicious attachment detection"
+    ],
+    "trust_explainable_system": "Maybe",
+    "additional_suggestions": "Be more knowledgeable"
+  },
+  {
+    "response_id": 66,
+    "timestamp": "01/12/2026 22:16:23",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "Rarely",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "No",
+    "knows_phishing_email": "No",
+    "received_suspicious_email": "Not sure",
+    "suspicious_indicators": [
+      "I am not sure"
+    ],
+    "action_on_suspicious_email": "Ignore it",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Not confident at all",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Not useful",
+    "desired_features": [
+      "Suspicious link detection"
+    ],
+    "trust_explainable_system": "Maybe",
+    "additional_suggestions": "Easier accessibility"
+  },
+  {
+    "response_id": 67,
+    "timestamp": "01/12/2026 22:17:55",
+    "year_of_study": "1st Year",
+    "email_check_frequency": "Rarely",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Somewhat",
+    "received_suspicious_email": "No",
+    "suspicious_indicators": [
+      "Suspicious links"
+    ],
+    "action_on_suspicious_email": "Ignore it",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Not very confident",
+    "students_vulnerable": "No",
+    "automated_system_useful": "Very useful",
+    "desired_features": [
+      "Malicious attachment detection"
+    ],
+    "trust_explainable_system": "Maybe",
+    "additional_suggestions": "Ok"
+  },
+  {
+    "response_id": 68,
+    "timestamp": "01/12/2026 22:18:44",
+    "year_of_study": "1st Year",
+    "email_check_frequency": "Once a day",
+    "primary_email_service": "Yahoo Mail",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Somewhat",
+    "received_suspicious_email": "No",
+    "suspicious_indicators": [
+      "Urgent or threatening language"
+    ],
+    "action_on_suspicious_email": "Delete it immediately",
+    "clicked_suspicious_link": "Yes",
+    "confidence_level": "Very confident",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Very useful",
+    "desired_features": [
+      "Phishing email detection"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": "Ok"
+  },
+  {
+    "response_id": 69,
+    "timestamp": "01/12/2026 22:20:43",
+    "year_of_study": "2nd Year",
+    "email_check_frequency": "A few times a week",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "No",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Suspicious links",
+      "Unexpected attachments",
+      "Spelling or grammar mistakes"
+    ],
+    "action_on_suspicious_email": "Ignore it",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Very confident",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Somewhat useful",
+    "desired_features": [
+      "Suspicious link detection",
+      "Sender identity verification",
+      "Malicious attachment detection"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": "Probably something like a anonymous cloud browser to open or test the links somewhere else than local device to flag suspicious links from genuine ones"
+  },
+  {
+    "response_id": 70,
+    "timestamp": "01/12/2026 22:23:20",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "Rarely",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "No",
+    "knows_phishing_email": "No",
+    "received_suspicious_email": "Not sure",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Urgent or threatening language",
+      "Suspicious links",
+      "Unexpected attachments",
+      "Spelling or grammar mistakes",
+      "Requests for passwords or personal information",
+      "I am not sure"
+    ],
+    "action_on_suspicious_email": "Ignore it",
+    "clicked_suspicious_link": "Not sure",
+    "confidence_level": "Very confident",
+    "students_vulnerable": "Maybe",
+    "automated_system_useful": "Not sure",
+    "desired_features": [
+      "Phishing email detection",
+      "Suspicious link detection",
+      "Sender identity verification",
+      "Malicious attachment detection",
+      "Warning messages for risky emails",
+      "Risk level (Low, Medium, High)"
+    ],
+    "trust_explainable_system": "Maybe",
+    "additional_suggestions": "ewtrgyu["
+  },
+  {
+    "response_id": 71,
+    "timestamp": "01/12/2026 22:24:19",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "Rarely",
+    "primary_email_service": "Outlook",
+    "heard_about_phishing": "No",
+    "knows_phishing_email": "No",
+    "received_suspicious_email": "Not sure",
+    "suspicious_indicators": [
+      "Suspicious links"
+    ],
+    "action_on_suspicious_email": "Ask someone for help",
+    "clicked_suspicious_link": "Yes",
+    "confidence_level": "Very confident",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Very useful",
+    "desired_features": [
+      "Suspicious link detection",
+      "Sender identity verification"
+    ],
+    "trust_explainable_system": "Maybe",
+    "additional_suggestions": "No"
+  },
+  {
+    "response_id": 72,
+    "timestamp": "01/12/2026 22:24:41",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "Several times a day",
+    "primary_email_service": "Other",
+    "heard_about_phishing": "No",
+    "knows_phishing_email": "No",
+    "received_suspicious_email": "Not sure",
+    "suspicious_indicators": [
+      "I am not sure"
+    ],
+    "action_on_suspicious_email": "Ask someone for help",
+    "clicked_suspicious_link": "Not sure",
+    "confidence_level": "Not confident at all",
+    "students_vulnerable": "Maybe",
+    "automated_system_useful": "Not sure",
+    "desired_features": [
+      "Risk level (Low, Medium, High)"
+    ],
+    "trust_explainable_system": "No",
+    "additional_suggestions": "Matherchod"
+  },
+  {
+    "response_id": 73,
+    "timestamp": "01/12/2026 22:25:44",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "Rarely",
+    "primary_email_service": "Other",
+    "heard_about_phishing": "Yes, but I know very little",
+    "knows_phishing_email": "No",
+    "received_suspicious_email": "No",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Urgent or threatening language",
+      "Unexpected attachments"
+    ],
+    "action_on_suspicious_email": "Report it",
+    "clicked_suspicious_link": "Yes",
+    "confidence_level": "Very confident",
+    "students_vulnerable": "Maybe",
+    "automated_system_useful": "Not sure",
+    "desired_features": [
+      "Malicious attachment detection",
+      "Warning messages for risky emails"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 74,
+    "timestamp": "01/12/2026 22:43:49",
+    "year_of_study": "4th Year",
+    "email_check_frequency": "Rarely",
+    "primary_email_service": "University email",
+    "heard_about_phishing": "No",
+    "knows_phishing_email": "No",
+    "received_suspicious_email": "Not sure",
+    "suspicious_indicators": [
+      "I am not sure"
+    ],
+    "action_on_suspicious_email": "Ask someone for help",
+    "clicked_suspicious_link": "Not sure",
+    "confidence_level": "Not confident at all",
+    "students_vulnerable": "Maybe",
+    "automated_system_useful": "Not sure",
+    "desired_features": [
+      "Sender identity verification"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": "Aditya Jain"
+  },
+  {
+    "response_id": 75,
+    "timestamp": "01/12/2026 22:47:17",
+    "year_of_study": "2nd Year",
+    "email_check_frequency": "A few times a week",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "No",
+    "knows_phishing_email": "No",
+    "received_suspicious_email": "Yes",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Urgent or threatening language",
+      "Suspicious links",
+      "Unexpected attachments",
+      "Requests for passwords or personal information",
+      "I am not sure"
+    ],
+    "action_on_suspicious_email": "Ignore it",
+    "clicked_suspicious_link": "Yes",
+    "confidence_level": "Not confident at all",
+    "students_vulnerable": "Maybe",
+    "automated_system_useful": "Somewhat useful",
+    "desired_features": [
+      "Suspicious link detection",
+      "Sender identity verification",
+      "Warning messages for risky emails"
+    ],
+    "trust_explainable_system": "Maybe",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 76,
+    "timestamp": "01/12/2026 22:49:59",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "Several times a day",
+    "primary_email_service": "Outlook",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "Yes",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Suspicious links"
+    ],
+    "action_on_suspicious_email": "Ignore it",
+    "clicked_suspicious_link": "Yes",
+    "confidence_level": "Somewhat confident",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Somewhat useful",
+    "desired_features": [
+      "Sender identity verification"
+    ],
+    "trust_explainable_system": "Maybe",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 77,
+    "timestamp": "01/12/2026 22:51:40",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "Several times a day",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "Yes",
+    "suspicious_indicators": [
+      "Suspicious links",
+      "Spelling or grammar mistakes"
+    ],
+    "action_on_suspicious_email": "Ignore it",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Very confident",
+    "students_vulnerable": "Maybe",
+    "automated_system_useful": "Not useful",
+    "desired_features": [
+      "Warning messages for risky emails"
+    ],
+    "trust_explainable_system": "Maybe",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 78,
+    "timestamp": "01/12/2026 22:52:27",
+    "year_of_study": "2nd Year",
+    "email_check_frequency": "Once a day",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "No",
+    "knows_phishing_email": "No",
+    "received_suspicious_email": "Not sure",
+    "suspicious_indicators": [
+      "Suspicious links"
+    ],
+    "action_on_suspicious_email": "Report it",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Very confident",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Very useful",
+    "desired_features": [
+      "Phishing email detection",
+      "Risk level (Low, Medium, High)"
+    ],
+    "trust_explainable_system": "Maybe",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 79,
+    "timestamp": "01/12/2026 23:12:56",
+    "year_of_study": "1st Year",
+    "email_check_frequency": "A few times a week",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "No",
+    "knows_phishing_email": "No",
+    "received_suspicious_email": "Not sure",
+    "suspicious_indicators": [
+      "Unknown sender"
+    ],
+    "action_on_suspicious_email": "Ignore it",
+    "clicked_suspicious_link": "Not sure",
+    "confidence_level": "Not confident at all",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Somewhat useful",
+    "desired_features": [
+      "Suspicious link detection"
+    ],
+    "trust_explainable_system": "Maybe",
+    "additional_suggestions": "Idk"
+  },
+  {
+    "response_id": 80,
+    "timestamp": "01/12/2026 23:18:54",
+    "year_of_study": "1st Year",
+    "email_check_frequency": "Several times a day",
+    "primary_email_service": "Gmail",
+    "heard_about_phishing": "Yes, but I know very little",
+    "knows_phishing_email": "No",
+    "received_suspicious_email": "No",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Urgent or threatening language",
+      "Suspicious links",
+      "Unexpected attachments",
+      "Requests for passwords or personal information"
+    ],
+    "action_on_suspicious_email": "Report it",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Not very confident",
+    "students_vulnerable": "Maybe",
+    "automated_system_useful": "Very useful",
+    "desired_features": [
+      "Phishing email detection",
+      "Suspicious link detection",
+      "Sender identity verification",
+      "Malicious attachment detection",
+      "Warning messages for risky emails"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": "Enough"
+  },
+  {
+    "response_id": 81,
+    "timestamp": "02/12/2026 05:20:25",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "Once a day",
+    "primary_email_service": "University email",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "Not sure",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Suspicious links",
+      "Requests for passwords or personal information"
+    ],
+    "action_on_suspicious_email": "Report it",
+    "clicked_suspicious_link": "Not sure",
+    "confidence_level": "Somewhat confident",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Very useful",
+    "desired_features": [
+      "Phishing email detection",
+      "Suspicious link detection"
+    ],
+    "trust_explainable_system": "Maybe",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 82,
+    "timestamp": "02/12/2026 08:14:03",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "A few times a week",
+    "primary_email_service": "Outlook",
+    "heard_about_phishing": "No",
+    "knows_phishing_email": "No",
+    "received_suspicious_email": "No",
+    "suspicious_indicators": [
+      "I am not sure"
+    ],
+    "action_on_suspicious_email": "Open its links to check",
+    "clicked_suspicious_link": "No",
+    "confidence_level": "Somewhat confident",
+    "students_vulnerable": "Yes",
+    "automated_system_useful": "Somewhat useful",
+    "desired_features": [
+      "Malicious attachment detection"
+    ],
+    "trust_explainable_system": "Yes",
+    "additional_suggestions": ""
+  },
+  {
+    "response_id": 83,
+    "timestamp": "02/12/2026 08:18:44",
+    "year_of_study": "3rd Year",
+    "email_check_frequency": "Several times a day",
+    "primary_email_service": "Outlook",
+    "heard_about_phishing": "Yes, and I understand them",
+    "knows_phishing_email": "Yes",
+    "received_suspicious_email": "Yes",
+    "suspicious_indicators": [
+      "Unknown sender",
+      "Suspicious links",
+      "Spelling or grammar mistakes"
+    ],
+    "action_on_suspicious_email": "Delete it immediately",
+    "clicked_suspicious_link": "Yes",
+    "confidence_level": "Somewhat confident",
+    "students_vulnerable": "Maybe",
+    "automated_system_useful": "Somewhat useful",
+    "desired_features": [
+      "Suspicious link detection",
+      "Warning messages for risky emails"
+    ],
+    "trust_explainable_system": "Maybe",
+    "additional_suggestions": ""
+  }
+]

@@ -3,7 +3,7 @@
 from typing import Generator, List, Optional
 from fastapi import Depends, Header, HTTPException, Request, Security, status
 from fastapi.security import OAuth2PasswordBearer, SecurityScopes
-from jose import JWTError
+from jose.exceptions import ExpiredSignatureError, JWTClaimsError, JWTError
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.api_key import verify_api_key
@@ -61,6 +61,12 @@ async def get_current_user(
         if email is None:
             raise credentials_exception
         token_data = TokenData(email=email, role=role)
+    except ExpiredSignatureError:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Token has expired",
+            headers={"WWW-Authenticate": 'Bearer error="invalid_token", error_description="The access token has expired"'},
+        )
     except JWTError:
         raise credentials_exception
 
@@ -190,12 +196,19 @@ async def get_ingestion_actor(
                 )
             except HTTPException:
                 raise
-            except Exception:
+            except ExpiredSignatureError:
+                logger.warning(f"Ingestion auth rejected: Token has expired from {client_ip}")
+                raise HTTPException(
+                    status_code=status.HTTP_401_UNAUTHORIZED,
+                    detail="Token has expired",
+                    headers={"WWW-Authenticate": 'Bearer error="invalid_token", error_description="The access token has expired"'},
+                )
+            except (JWTError, Exception):
                 logger.warning(f"Ingestion auth rejected: JWT decode/validation failure from {client_ip}")
                 raise HTTPException(
                     status_code=status.HTTP_401_UNAUTHORIZED,
                     detail="Invalid Bearer authentication token",
-                    headers={"WWW-Authenticate": "Bearer"},
+                    headers={"WWW-Authenticate": 'Bearer error="invalid_token", error_description="Invalid or malformed authentication token"'},
                 )
 
         else:
@@ -301,12 +314,19 @@ async def get_scan_reader(
                 )
             except HTTPException:
                 raise
-            except Exception:
+            except ExpiredSignatureError:
+                logger.warning(f"Scan read auth rejected: Token has expired from {client_ip}")
+                raise HTTPException(
+                    status_code=status.HTTP_401_UNAUTHORIZED,
+                    detail="Token has expired",
+                    headers={"WWW-Authenticate": 'Bearer error="invalid_token", error_description="The access token has expired"'},
+                )
+            except (JWTError, Exception):
                 logger.warning(f"Scan read auth rejected: JWT decode/validation failure from {client_ip}")
                 raise HTTPException(
                     status_code=status.HTTP_401_UNAUTHORIZED,
                     detail="Invalid Bearer authentication token",
-                    headers={"WWW-Authenticate": "Bearer"},
+                    headers={"WWW-Authenticate": 'Bearer error="invalid_token", error_description="Invalid or malformed authentication token"'},
                 )
 
         raise HTTPException(

@@ -162,13 +162,114 @@ class AttachmentAnalyzer(BaseDetectionModule):
 
         # 3. Filename & Double Extension Analysis
         clean_fn = filename.strip()
+        name_parts = clean_fn.split(".")
+        ext = name_parts[-1].lower() if len(name_parts) > 1 else ""
+
+        # 3a. File Magic-Byte & Format Identification (checked BEFORE signature exemption)
+        detected_mime, format_name, is_binary_exec = identify_format_and_mime(payload_bytes, filename=clean_fn)
+        finding.detected_mime = detected_mime
+        finding.detected_format = format_name
+
+        # 3b. Legitimate PGP / S-MIME Digital Signature Verification
+        # Never trust extension or MIME alone: verify not binary executable, no RTLO/double-ext,
+        # and structurally validate PGP armor or ASN.1 DER / PEM PKCS#7 SignedData.
+        decl_lower = declared_mime.lower().split(";")[0].strip()
+        is_sig_mime = decl_lower in {
+            "application/pgp-signature",
+            "application/pkcs7-signature",
+            "application/x-pkcs7-signature",
+        }
+        is_parser_fallback_bin = ext == "bin" and (
+            clean_fn.lower().startswith("attachment_") or clean_fn.lower().startswith("unnamed_attachment")
+        )
+
+        def _is_valid_pgp_signature(data: bytes) -> bool:
+            return (
+                b"-----BEGIN PGP SIGNATURE-----" in data
+                and b"-----END PGP SIGNATURE-----" in data
+                and b"<script" not in data.lower()
+            )
+
+        def _is_valid_pkcs7_der(der_data: bytes) -> bool:
+            if not der_data or len(der_data) < 16 or len(der_data) > 10 * 1024 * 1024:
+                return False
+            # ASN.1 DER ContentInfo: SEQUENCE (0x30) + valid definite length + PKCS#7 signedData OID (1.2.840.113549.1.7.2)
+            if der_data[0] != 0x30:
+                return False
+            first_len = der_data[1]
+            if first_len < 0x80:
+                total_len = 2 + first_len
+            else:
+                num_len_bytes = first_len & 0x7F
+                if num_len_bytes == 0 or num_len_bytes > 4 or len(der_data) < 2 + num_len_bytes:
+                    return False
+                body_len = int.from_bytes(der_data[2 : 2 + num_len_bytes], "big")
+                total_len = 2 + num_len_bytes + body_len
+            if total_len != len(der_data):
+                return False
+            pkcs7_signed_data_oid = b"\x06\x09\x2a\x86\x48\x86\xf7\x0d\x01\x07\x02"
+            return pkcs7_signed_data_oid in der_data[:64]
+
+        def _is_valid_pkcs7_signature(data: bytes) -> bool:
+            if not data or len(data) < 16 or len(data) > 10 * 1024 * 1024:
+                return False
+            if b"<script" in data.lower():
+                return False
+            # PEM-armored PKCS#7: decode base64 body and validate underlying ASN.1 DER structure
+            begin_marker = b"-----BEGIN PKCS7-----"
+            end_marker = b"-----END PKCS7-----"
+            if begin_marker in data and end_marker in data:
+                try:
+                    import base64
+
+                    start_idx = data.index(begin_marker) + len(begin_marker)
+                    end_idx = data.index(end_marker, start_idx)
+                    b64_body = b"".join(data[start_idx:end_idx].split())
+                    if not b64_body:
+                        return False
+                    decoded = base64.b64decode(b64_body, validate=True)
+                    return _is_valid_pkcs7_der(decoded)
+                except Exception:
+                    return False
+            return _is_valid_pkcs7_der(data)
+
+        is_valid_sig_payload = (
+            _is_valid_pgp_signature(payload_bytes)
+            if decl_lower == "application/pgp-signature"
+            else _is_valid_pkcs7_signature(payload_bytes)
+        )
+
+        if (
+            is_sig_mime
+            and not is_binary_exec
+            and len(name_parts) <= 2
+            and "\u202e" not in clean_fn
+            and (ext in {"asc", "sig", "p7s"} or is_parser_fallback_bin)
+            and is_valid_sig_payload
+        ):
+            finding.is_executable_or_script = False
+            finding.magic_byte_mismatch = False
+            finding.severity = "SAFE"
+            finding.details = f"Legitimate digital signature part ({decl_lower}); structurally validated."
+            return finding
+
+        if is_sig_mime or ext == "p7s":
+            if b"<script" in payload_bytes.lower() or b"<html" in payload_bytes.lower():
+                finding.is_executable_or_script = True
+                finding.severity = "MALICIOUS"
+                details_messages.append(
+                    f"Active script/HTML payload disguised as cryptographic signature ({decl_lower or ext})"
+                )
+            elif finding.severity != "MALICIOUS":
+                finding.severity = "SUSPICIOUS"
+                details_messages.append(
+                    f"Invalid or malformed cryptographic signature container ({decl_lower or ext}); failed structural validation"
+                )
+
         # Detect Right-to-Left Override (RTLO) character \u202E
         if "\u202e" in clean_fn:
             finding.severity = "MALICIOUS"
             details_messages.append("Evasive Unicode Right-to-Left Override (RTLO) detected in filename")
-
-        name_parts = clean_fn.split(".")
-        ext = name_parts[-1].lower() if len(name_parts) > 1 else ""
 
         # Check double extension
         if len(name_parts) > 2:
@@ -202,11 +303,7 @@ class AttachmentAnalyzer(BaseDetectionModule):
                 finding.severity = "SUSPICIOUS"
             details_messages.append(f"Macro-enabled document extension '.{ext}' detected")
 
-        # 5. File Magic-Byte & Format Identification
-        detected_mime, format_name, is_binary_exec = identify_format_and_mime(payload_bytes, filename=clean_fn)
-        finding.detected_mime = detected_mime
-        finding.detected_format = format_name
-
+        # 5. Binary Executable Confirmation (magic-byte result already computed in step 3a)
         if is_binary_exec:
             finding.is_executable_or_script = True
             finding.severity = "MALICIOUS"

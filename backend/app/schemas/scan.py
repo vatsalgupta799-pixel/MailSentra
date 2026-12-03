@@ -17,6 +17,21 @@ class RawEmailParseRequest(BaseModel):
     filename: Optional[str] = Field(default="raw_email.eml", max_length=255)
 
 
+class SMTPRelayIngestRequest(BaseModel):
+    """Contract for authenticated upstream receiving-MTA ingestion."""
+
+    raw_email_base64: str = Field(..., min_length=1, description="Base64-encoded RFC 5322 email bytes")
+    filename: Optional[str] = Field(default="relay_message.eml", max_length=255)
+    connecting_ip: str = Field(..., min_length=3, max_length=64)
+    helo_domain: Optional[str] = Field(default=None, max_length=255)
+    mail_from_envelope: Optional[str] = Field(default=None, max_length=320)
+    is_trusted_mta: bool = Field(default=False)
+    authenticated_connector_id: str = Field(..., min_length=1, max_length=128)
+    mta_sanitization_guaranteed: bool = Field(default=False)
+    relay_nonce: str = Field(..., min_length=8, max_length=128)
+    relay_timestamp: int = Field(..., description="Unix epoch seconds when the MTA dispatched this payload")
+
+
 class ScanResponse(BaseModel):
     id: int
     scan_uuid: str
@@ -47,6 +62,8 @@ class EmailParseResponse(BaseModel):
 
 class DashboardStatsResponse(BaseModel):
     total_scanned: int = 0
+    classified_count: int = 0
+    pending_count: int = 0
     clean_count: int = 0
     suspicious_count: int = 0
     malicious_count: int = 0

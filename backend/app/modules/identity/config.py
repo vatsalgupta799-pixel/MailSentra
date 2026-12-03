@@ -40,6 +40,26 @@ class ProtectedBrand(BaseModel):
     model_config = ConfigDict(frozen=True)
 
 
+class OrganizationProfile(BaseModel):
+    """Configurable organizational profile for verifying claimed organizational identity."""
+
+    organization_name: str = Field(..., description="Canonical organization name")
+    organization_identifiers: List[str] = Field(
+        default_factory=list,
+        description="Keywords, acronyms, or phrases identifying claims to represent this organization",
+    )
+    official_domains: List[str] = Field(
+        default_factory=list,
+        description="Authorized official domains belonging to this organization",
+    )
+    approved_partner_domains: List[str] = Field(
+        default_factory=list,
+        description="Approved external partner domains authorized to send communications on behalf of the organization",
+    )
+
+    model_config = ConfigDict(frozen=True)
+
+
 DEFAULT_PROTECTED_BRANDS: List[ProtectedBrand] = [
     ProtectedBrand(
         name="PayPal",
@@ -159,6 +179,60 @@ DEFAULT_PROTECTED_BRANDS: List[ProtectedBrand] = [
         domains=["google.com", "gmail.com", "googlemail.com"],
         is_ambiguous=False,
     ),
+    ProtectedBrand(
+        name="DHL",
+        variations=["dhl", "dhl express", "dhl parcel"],
+        domains=["dhl.com", "dhl.de", "dhl.co.uk", "dhl-news.com"],
+        is_ambiguous=False,
+    ),
+    ProtectedBrand(
+        name="FedEx",
+        variations=["fedex", "federal express"],
+        domains=["fedex.com", "fedex.co.uk"],
+        is_ambiguous=False,
+    ),
+    ProtectedBrand(
+        name="UPS",
+        variations=["ups", "united parcel service"],
+        domains=["ups.com"],
+        is_ambiguous=True,
+    ),
+    ProtectedBrand(
+        name="DocuSign",
+        variations=["docusign"],
+        domains=["docusign.com", "docusign.net"],
+        is_ambiguous=False,
+    ),
+    ProtectedBrand(
+        name="Slack",
+        variations=["slack", "slack technologies"],
+        domains=["slack.com", "slackhq.com"],
+        is_ambiguous=True,
+    ),
+    ProtectedBrand(
+        name="Adobe",
+        variations=["adobe", "adobe sign", "adobe creative cloud"],
+        domains=["adobe.com", "adobesign.com"],
+        is_ambiguous=False,
+    ),
+    ProtectedBrand(
+        name="Zoom",
+        variations=["zoom", "zoom video"],
+        domains=["zoom.us", "zoom.com"],
+        is_ambiguous=True,
+    ),
+    ProtectedBrand(
+        name="Stripe",
+        variations=["stripe"],
+        domains=["stripe.com"],
+        is_ambiguous=True,
+    ),
+    ProtectedBrand(
+        name="Coinbase",
+        variations=["coinbase"],
+        domains=["coinbase.com"],
+        is_ambiguous=False,
+    ),
 ]
 
 
@@ -219,6 +293,12 @@ class IdentityAnalysisConfig(BaseModel):
     enable_default_brand_protection: bool = Field(
         default=True,
         description="Whether to include the default catalog of high-value protected brands",
+    )
+
+    # Configurable organizational profiles for organizational identity mismatch detection
+    organization_profiles: List[OrganizationProfile] = Field(
+        default_factory=list,
+        description="Configurable organizational profiles with official and approved external partner domains",
     )
 
     def get_effective_protected_brands(self) -> List[ProtectedBrand]:
